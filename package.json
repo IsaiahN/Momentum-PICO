@@ -1,0 +1,24 @@
+{
+  "name": "momentum-pico",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Momentum for PICO Space Program — two WebXR games built with Three.js, Box3D and a custom local-time solver.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test:levels": "node scripts/verify-levels.mjs"
+  },
+  "dependencies": {
+    "box3d-wasm": "^0.2.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

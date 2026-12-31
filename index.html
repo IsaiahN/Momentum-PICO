@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>MOMENTUM — PICO Space Program</title>
+  <link rel="manifest" href="/pico/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/assets/momentum-icon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+  <div id="hud-layer"></div>
+
+  <div id="hub" class="show">
+    <header class="hub-head">
+      <div class="eyebrow">BUILD WITH AI · PICO SPACE PROGRAM · THREE.JS + BOX3D</div>
+      <h1>MOMENTUM<span class="dot">.</span></h1>
+      <p class="tagline">It's the fast-paced puzzle game that tests your timing and your skill!<br/>
+        Spin &amp; bounce through challenging levels while evading perilous pillars.<br/>
+        <em>Can you master your momentum?</em></p>
+      <div class="credit">Original Momentum (2020) by Isaiah Nwukor · Orbanox Games · Ported &amp; expanded for PICO OS 6</div>
+    </header>
+
+    <main class="cards">
+      <section class="card" id="card-arcade">
+        <div class="card-top"><span class="pill">GAME 01 · PORT + EXPANSION</span><span class="tech">BOX3D RIGID BODIES</span></div>
+        <h2>MOMENTUM: ARCADE</h2>
+        <p>300 handcrafted-procedural levels across 10 elemental biomes, computational <b>Blitz / Arcade</b> stage generator, 12 personal balls, Ball Hunt lost marbles, spin dash, rewind, and real snow / fire / lava / ice / water / wind physics.</p>
+        <div class="tabs">
+          <button class="tab active" data-arcade-tab="campaign">CAMPAIGN · 300</button>
+          <button class="tab" data-arcade-tab="blitz">BLITZ / ARCADE</button>
+          <button class="tab" data-arcade-tab="garage">BALL GARAGE</button>
+        </div>
+        <div class="tab-body" id="arcade-campaign">
+          <div class="row">
+            <label>JUMP TO LEVEL <input id="level-jump" type="number" min="1" max="300" value="1" /></label>
+            <button id="play-campaign" class="primary">PLAY LEVEL</button>
+            <button id="play-campaign-vr" class="secondary">PLAY IN VR</button>
+          </div>
+          <div class="biome-strip" id="biome-strip"></div>
+          <div class="level-grid" id="level-grid"></div>
+        </div>
+        <div class="tab-body hidden" id="arcade-blitz">
+          <div class="row">
+            <label>MODIFIER <select id="blitz-modifier"></select></label>
+            <label>SEED <input id="blitz-seed" type="text" placeholder="random" /></label>
+          </div>
+          <div class="row">
+            <button id="play-blitz" class="primary">START BLITZ RUN</button>
+            <button id="play-daily" class="secondary">DAILY SEED</button>
+            <button id="play-blitz-vr" class="secondary">BLITZ IN VR</button>
+          </div>
+          <p class="small">Fresh computationally generated stages with a guaranteed-solvable safe corridor, escalating hazards, streak multiplier and Blitz Deck modifiers. Best: <span id="blitz-best">0</span></p>
+        </div>
+        <div class="tab-body hidden" id="arcade-garage">
+          <div class="small">BALL HUNT MARBLES FOUND: <b id="hunt-total">0</b> · Each ball has distinct mass, friction, bounce, spin and elemental resistance. Find hidden marbles to unlock.</div>
+          <div class="ball-grid" id="ball-grid"></div>
+        </div>
+      </section>
+
+      <section class="card" id="card-localtime">
+        <div class="card-top"><span class="pill accent">GAME 02 · BRAND NEW</span><span class="tech">THREE.JS + BOX3D + LOCAL-TIME SOLVER</span></div>
+        <h2>MOMENTUM: LOCAL TIME</h2>
+        <p><b>Time only moves where you shine the light.</b> Shine a flashlight across voxel rigid-body structures: lit clusters wake up, fall, shatter and react; everything in shadow stays frozen mid-air. Fire melts ice, snow cools lava, wood burns — only where time flows.</p>
+        <div class="row">
+          <label>SCENARIO <select id="localtime-level"></select></label>
+          <button id="play-localtime" class="primary">BEGIN SURVEY</button>
+          <button id="play-localtime-vr" class="secondary">PLAY IN VR</button>
+        </div>
+        <div class="row">
+          <label>RUIN SEED <input id="ruin-seed" type="number" value="42" min="1" max="99999" /></label>
+          <button id="play-ruin" class="secondary">PROCEDURAL RUIN SANDBOX</button>
+        </div>
+        <div class="small" id="localtime-progress"></div>
+        <div class="controls-note">
+          <b>1-6</b> Lumen · Import · Bond · Pulse · Scan · Phase &nbsp;|&nbsp;
+          <b>LMB / Trigger</b> shine &nbsp;|&nbsp; <b>SPACE</b> global freeze &nbsp;|&nbsp; <b>R</b> reset
+        </div>
+      </section>
+    </main>
+
+    <footer class="hub-foot">
+      <button id="vr-global" class="link-btn">ENTER VR</button>
+      <span>·</span>
+      <button id="mute-btn" class="link-btn">AUDIO: ON</button>
+      <span>·</span>
+      <span>AI-assisted with OpenCode / Claude-class agents · MIT License</span>
+    </footer>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="result-card">
+      <div class="result-kicker" id="result-kicker">COURSE COMPLETE</div>
+      <h2 id="result-title">MOMENTUM MASTERED</h2>
+      <div id="result-detail"></div>
+      <div class="result-actions">
+        <button id="result-retry" class="secondary">REPLAY</button>
+        <button id="result-next" class="primary">NEXT</button>
+        <button id="result-hub" class="secondary">HUB</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
