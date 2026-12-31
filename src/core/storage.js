@@ -9,7 +9,7 @@ const DEFAULT = {
   blitzBest: 0,
   blitzBestStage: 0,
   localTimeCompleted: [],
-  settings: { audio: true, quality: 'high', leftHanded: false, snapTurn: true },
+  settings: { audio: true, quality: 'high', leftHanded: false, snapTurn: true, musicGenre: 'all', musicVolume: 0.35, musicMuted: false },
 };
 
 export class Save {

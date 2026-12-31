@@ -27,6 +27,7 @@ export class HUD {
     xr.onEnterVR = () => { this.plane.visible = true; this.canvas.classList.add('vr-mode'); };
     xr.onExitVR = () => { this.plane.visible = false; this.canvas.classList.remove('vr-mode'); };
     this.renderFn = null;
+    this.footer = '';
   }
 
   setRenderer(fn) { this.renderFn = fn; }
@@ -36,6 +37,9 @@ export class HUD {
     const g = this.ctx;
     g.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.renderFn(g, this.canvas.width, this.canvas.height);
+    if (this.footer) {
+      HUD.text(g, this.footer, this.canvas.width - 24, this.canvas.height - 18, 11, 'rgba(245,199,119,0.65)', 'right');
+    }
     this.texture.needsUpdate = true;
   }
 

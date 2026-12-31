@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { XRInput } from './core/xr.js';
 import { HUD } from './core/hud.js';
 import { audio } from './core/audio.js';
+import { music } from './core/music.js';
 import { save } from './core/storage.js';
 import { dailySeed } from './core/rng.js';
 import { skyDome } from './core/textures.js';
@@ -64,7 +65,9 @@ let biomeFilter = 0;
 
 function toHub() {
   app.active = null;
+  music.setContext('hub');
   hud.setRenderer(null);
+  hud.footer = '';
   hud.ctx.clearRect(0, 0, hud.canvas.width, hud.canvas.height);
   arcade.stop();
   localtime.stop();
@@ -76,6 +79,8 @@ function toHub() {
 
 function launchArcade(args, vr = false) {
   audio.play('ui');
+  music.setContext(args.mode === 'blitz' ? 'blitz' : 'arcade');
+  hud.footer = `♪ CC0 · ${music.label}`;
   hub.classList.remove('show');
   resultEl.classList.add('hidden');
   app.active = 'arcade';
@@ -86,6 +91,8 @@ function launchArcade(args, vr = false) {
 
 function launchLocalTime(args, vr = false) {
   audio.play('ui');
+  music.setContext('localtime');
+  hud.footer = `♪ CC0 · ${music.label}`;
   hub.classList.remove('show');
   resultEl.classList.add('hidden');
   app.active = 'localtime';
@@ -178,6 +185,7 @@ function refreshHub() {
     });
   }
   $('localtime-progress').textContent = `Surveys settled: ${save.data.localTimeCompleted.length} / ${LEVELS.length}`;
+  $('music-label').textContent = music.muted ? 'MUSIC MUTED' : music.label;
 }
 
 // Tabs
@@ -198,7 +206,18 @@ $('play-localtime').onclick = () => launchLocalTime({ level: +$('localtime-level
 $('play-localtime-vr').onclick = () => launchLocalTime({ level: +$('localtime-level').value || 1 }, true);
 $('play-ruin').onclick = () => launchLocalTime({ ruin: +$('ruin-seed').value || 42 });
 $('vr-global').onclick = () => xr.enterVR();
-$('mute-btn').onclick = () => { audio.muted = !audio.muted; $('mute-btn').textContent = `AUDIO: ${audio.muted ? 'OFF' : 'ON'}`; };
+$('mute-btn').onclick = () => {
+  const m = music.toggleMute();
+  audio.muted = m;
+  $('mute-btn').textContent = `AUDIO: ${m ? 'OFF' : 'ON'}`;
+  refreshHub();
+};
+$('music-genre').value = music.genre;
+$('music-genre').onchange = e => { music.setGenre(e.target.value); audio.play('ui'); refreshHub(); };
+$('music-volume').value = music.volume;
+$('music-volume').oninput = e => { music.setVolume(parseFloat(e.target.value)); refreshHub(); };
+$('music-next').onclick = () => { music.next(); audio.play('ui'); refreshHub(); };
+music.init();
 
 $('result-retry').onclick = () => {
   resultEl.classList.add('hidden');
@@ -231,9 +250,15 @@ refreshHub();
 app.setCamera(0, 6, 12, 0, -0.12);
 
 let last = performance.now();
+let lastMusicLabel = '';
 renderer.setAnimationLoop(now => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  if (music.label !== lastMusicLabel) {
+    lastMusicLabel = music.label;
+    $('music-label').textContent = music.muted ? 'MUSIC MUTED' : music.label;
+    if (app.active) hud.footer = `♪ CC0 · ${music.label}`;
+  }
   const input = xr.poll(dt);
   if (xr.keyPressed('Escape') && app.active) toHub();
   if (app.active === 'arcade') arcade.update(dt, input);
@@ -246,4 +271,4 @@ renderer.setAnimationLoop(now => {
 });
 
 // Expose a small debug hook for automated playtesting in Chrome.
-window.__MOMENTUM__ = { app, arcade, localtime, save, toHub, launchArcade, launchLocalTime };
+window.__MOMENTUM__ = { app, arcade, localtime, save, music, toHub, launchArcade, launchLocalTime };

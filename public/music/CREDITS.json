@@ -1,0 +1,61 @@
+{
+  "source": "https://nullrights.com/",
+  "license": "CC0-1.0 (public domain dedication; no attribution required, credits provided anyway)",
+  "note": "Every track was downloaded from nullrights.com, which verifies CC0 status on the original source catalog (Free Music Archive / Internet Archive). Files are bundled locally so the app works offline on PICO OS 6.",
+  "tracks": [
+    {
+      "file": "alone-with-the-stars.mp3", "title": "Alone with the Stars", "artist": "Tsorthan Grove",
+      "genre": "Ambient", "subgenres": ["Ambient", "Electronic", "relaxing"], "duration": "1:25",
+      "contexts": ["hub", "localtime"], "id": "oh09xc9njp", "url": "https://nullrights.com/download/oh09xc9njp",
+      "filter": "https://nullrights.com/search?subgenre=Ambient&instrumental=1&duration=1-3"
+    },
+    {
+      "file": "neon-sky.mp3", "title": "Neon Sky", "artist": "Tsorthan Grove",
+      "genre": "Ambient", "subgenres": ["Ambient", "Electronic", "relaxing", "meditative"], "duration": "1:40",
+      "contexts": ["hub", "localtime"], "id": "eyojq2436g", "url": "https://nullrights.com/download/eyojq2436g",
+      "filter": "https://nullrights.com/search?subgenre=Ambient&instrumental=1&duration=1-3"
+    },
+    {
+      "file": "komiku-skate.ogg", "title": "Komiku - 04 - Skate", "artist": "Komiku",
+      "genre": "Chiptune", "subgenres": ["Chiptune", "Electronic", "energetic", "melodic"], "duration": "0:48",
+      "contexts": ["arcade", "blitz"], "id": "8f9nkvi38l", "url": "https://nullrights.com/download/8f9nkvi38l",
+      "filter": "https://nullrights.com/search?subgenre=Chiptune&instrumental=1&duration=u1"
+    },
+    {
+      "file": "slime-hero.ogg", "title": "Slime Hero", "artist": "Louswan",
+      "genre": "Chiptune", "subgenres": ["Chiptune", "Electronic", "game", "happy"], "duration": "0:51",
+      "contexts": ["arcade"], "id": "qbj6udd0ny", "url": "https://nullrights.com/download/qbj6udd0ny",
+      "filter": "https://nullrights.com/search?subgenre=Chiptune&instrumental=1&duration=u1"
+    },
+    {
+      "file": "sky.mp3", "title": "Sky", "artist": "Guy G. Gamerson",
+      "genre": "Chiptune", "subgenres": ["Chiptune", "Electronic", "game"], "duration": "0:24",
+      "contexts": ["arcade", "blitz"], "id": "893h6rozj1", "url": "https://nullrights.com/download/893h6rozj1",
+      "filter": "https://nullrights.com/search?subgenre=Chiptune&instrumental=1&duration=u1"
+    },
+    {
+      "file": "sabotage.mp3", "title": "sabotage", "artist": "Tsorthan Grove",
+      "genre": "Electronic", "subgenres": ["Electronic", "Ambient", "dark"], "duration": "0:48",
+      "contexts": ["blitz"], "id": "v9x56ty5uf", "url": "https://nullrights.com/download/v9x56ty5uf",
+      "filter": "https://nullrights.com/search?genreAuto=Electronic&duration=u1&instrumental=1&bpm=veryfast"
+    },
+    {
+      "file": "somethings-change.mp3", "title": "somethings change", "artist": "Tsorthan Grove",
+      "genre": "Ambient", "subgenres": ["Electronic", "Ambient", "relaxing", "meditative"], "duration": "0:54",
+      "contexts": ["localtime", "hub"], "id": "retmdudaw8", "url": "https://nullrights.com/download/retmdudaw8",
+      "filter": "https://nullrights.com/search?genreAuto=Electronic&duration=u1&instrumental=1&bpm=veryfast"
+    },
+    {
+      "file": "wehavetimew.mp3", "title": "WeHaveTimeW", "artist": "KiluaBoy",
+      "genre": "Dungeon Synth", "subgenres": ["Electronic", "Dungeon Synth", "film"], "duration": "0:40",
+      "contexts": ["localtime"], "id": "m6drmvzf8p", "url": "https://nullrights.com/download/m6drmvzf8p",
+      "filter": "https://nullrights.com/search?subgenre=Dungeon+Synth&instrumental=1"
+    },
+    {
+      "file": "bit-dungeon-loop.mp3", "title": "bit dungeon loop", "artist": "Tsorthan Grove",
+      "genre": "Dungeon Synth", "subgenres": ["Chiptune", "Electronic", "Dungeon Synth"], "duration": "0:49",
+      "contexts": ["localtime"], "id": "8kescb9pkb", "url": "https://nullrights.com/download/8kescb9pkb",
+      "filter": "https://nullrights.com/search?subgenre=Dungeon+Synth&instrumental=1"
+    }
+  ]
+}

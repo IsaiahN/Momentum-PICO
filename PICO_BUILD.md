@@ -54,6 +54,10 @@ Create an Android project with `androidx.webkit:webkit` WebView, set `WebSetting
 
 Deadline: **February 1, 2027, 12:00 pm PST** (20:00 UTC). Up to 5 substantially different submissions allowed; Game 01 and Game 02 can be submitted separately if packaged as two APKs.
 
+## 4b. Music licensing
+
+All 9 bundled tracks in `public/music/` are **CC0 1.0** from [nullrights.com](https://nullrights.com/), verified via `x-license: CC0-1.0` on each download, with full credits and source/genre-filter URLs in `public/music/CREDITS.json`. No copyrighted music is used, satisfying the Devpost rule against third-party copyrighted material in the demo video. Music is bundled locally (`dist/music/`) so it works offline inside the PICO APK.
+
 ## 5. Demo video storyboard (< 3 min)
 
 1. 0:00–0:15 — Hub + Momentum branding + original Meta description.

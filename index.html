@@ -83,7 +83,20 @@
     <footer class="hub-foot">
       <button id="vr-global" class="link-btn">ENTER VR</button>
       <span>·</span>
-      <button id="mute-btn" class="link-btn">AUDIO: ON</button>
+      <button id="mute-btn" class="link-btn">SFX: ON</button>
+      <span>·</span>
+      <label class="music-control">MUSIC GENRE
+        <select id="music-genre">
+          <option value="all">ALL (CONTEXT MIX)</option>
+          <option value="Chiptune">CHIPTUNE</option>
+          <option value="Ambient">AMBIENT</option>
+          <option value="Electronic">ELECTRONIC</option>
+          <option value="Dungeon Synth">DUNGEON SYNTH</option>
+        </select>
+      </label>
+      <label class="music-control">VOLUME <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.35" /></label>
+      <button id="music-next" class="link-btn">NEXT TRACK</button>
+      <span id="music-label" class="music-label">CC0 MUSIC · nullrights.com</span>
       <span>·</span>
       <span>AI-assisted with OpenCode / Claude-class agents · MIT License</span>
     </footer>
