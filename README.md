@@ -45,7 +45,7 @@ PICO VR: trigger = primary/beam/jump, grip = spin dash, thumbsticks = roll/aim; 
 
 ## PICO deployment
 
-See [PICO_BUILD.md](PICO_BUILD.md) for PICO OS 6 Web App Runtime, PICO CLI emulator workflow, WebSpatial / APK packaging, and Devpost submission instructions.
+A signed, verified, offline WebXR APK is available on the [GitHub Releases](https://github.com/IsaiahN/Momentum-PICO/releases/latest) page (`com.orbanox.momentum`, ~9.7 MiB). It bundles the entire game including Box3D WASM and all CC0 music; on PICO OS 6 the system WebView provides `immersive-vr` WebXR. Rebuild with `node android/build-apk.mjs` (see [android/README.md](android/README.md)). See [PICO_BUILD.md](PICO_BUILD.md) for PICO OS 6 Web App Runtime, PICO CLI emulator workflow, and Devpost submission instructions.
 
 ## AI-assisted disclosure
 

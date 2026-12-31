@@ -75,8 +75,8 @@ export class XRInput {
   async enterVR() {
     if (!this.available) return false;
     try {
-      const supported = await navigator.xr.isSessionSupported('immersive-vr');
-      if (!supported) return false;
+      // Call requestSession directly inside the user activation (do not await
+      // isSessionSupported first, which can consume transient activation).
       const session = await navigator.xr.requestSession('immersive-vr', {
         optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking'],
       });

@@ -24,21 +24,27 @@ pico-cli launch
 
 Refer to the live CLI help (`pico-cli --help`) for the current subcommands; PICO CLI changes frequently. Emulator testing satisfies the "No headset needed" submission path.
 
-## 3. Installable APK (required by Devpost)
+## 3. Installable APK (required by Devpost) — READY
 
-Devpost requires an installable APK even for emulator-category prizes. Two supported ways to produce one from this repo:
+This repo includes a complete, offline WebXR WebView APK source and a one-command builder (no Gradle / Android Studio / Unity needed):
 
-### A. WebSpatial Builder (packaged Web App)
-```bash
-npm install -g @webspatial/builder
-webspatial build --platform android --entry ./dist --package com.orbanox.momentum --name Momentum
+- `android/AndroidManifest.xml` — `com.orbanox.momentum`, minSdk 29, targetSdk 35, landscape, VR headset optional.
+- `android/java/com/orbanox/momentum/MainActivity.java` — serves `dist/` from APK assets under a secure `https://momentum.local/` origin (proper MIME types for `.wasm`, `.mp3`, `.ogg`, `.json`), enables JS/DOM storage, grants WebXR permissions in the PICO OS 6 system WebView.
+- `android/build-apk.mjs` + `android/normalize-apk.py` — builds `dist/`, compiles Java with JDK 21, dexes with `d8`, links with `aapt2`, aligns with `zipalign`, signs with `apksigner`.
+
+```powershell
+npm install -g @picoxr/pico-cli
+pico-cli setup --region us --yes
+pico-cli doctor --fix-only primer,knowledge
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:JAVA_HOME = "$env:USERPROFILE\.pico\primer-cli\jdk\jdk-21.0.13.1+2"
+node android/build-apk.mjs
+adb install -r releases\Momentum-PICO.apk
 ```
-Sign the resulting APK with your Android keystore (`apksigner` / Android Studio) before submitting.
 
-### B. Minimal WebXR WebView APK
-Create an Android project with `androidx.webkit:webkit` WebView, set `WebSettings.setJavaScriptEnabled(true)` and `setDomStorageEnabled(true)`, load the bundled `dist/index.html` from `assets/`, and enable WebXR in the WebView. Add `android:usesCleartextTraffic="false"` if serving remotely, or load from local assets for offline operation. Build the signed release APK in Android Studio with the Android SDK installed.
+Output: `releases/Momentum-PICO.apk` (~9.7 MiB, v3-signed, `apksigner verify` passes). Download the prebuilt signed APK from the [GitHub Release](https://github.com/IsaiahN/Momentum-PICO/releases/latest).
 
-> The APK must remain downloadable (attach it to a GitHub Release or provide a stable download link) until judging finishes on Feb 15, 2027.
+> The APK must remain downloadable until judging finishes on Feb 15, 2027.
 
 ## 4. Devpost submission checklist
 

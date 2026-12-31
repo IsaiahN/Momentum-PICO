@@ -205,7 +205,8 @@ $('play-blitz-vr').onclick = () => launchArcade({ mode: 'blitz', level: 1, seed:
 $('play-localtime').onclick = () => launchLocalTime({ level: +$('localtime-level').value || 1 });
 $('play-localtime-vr').onclick = () => launchLocalTime({ level: +$('localtime-level').value || 1 }, true);
 $('play-ruin').onclick = () => launchLocalTime({ ruin: +$('ruin-seed').value || 42 });
-$('vr-global').onclick = () => xr.enterVR();
+// In WebXR the DOM hub is not rendered, so ENTER VR launches a playable course directly.
+$('vr-global').onclick = () => launchArcade({ mode: 'campaign', level: Math.min(300, save.data.maxLevel) }, true);
 $('mute-btn').onclick = () => {
   const m = music.toggleMute();
   audio.muted = m;

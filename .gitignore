@@ -1,5 +1,7 @@
 node_modules/
 dist/
+releases/*.apk
+android/.build/
 .DS_Store
 *.log
 .vite/
