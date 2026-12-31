@@ -38,6 +38,8 @@ Desktop controls: WASD or arrows to roll, Space to jump, Shift to spin dash, Z t
 
 PICO VR controls: trigger for primary, beam, or jump, grip for spin dash, thumbsticks to roll and aim, and hold both grips for a second to go back to the hub. The HUD shows up on your desktop screen and as a small plane in front of you in VR.
 
+There's also an AUTO DEMO button in the hub. Press it and the game runs through a 110 second scripted tour of both games, so recording the demo video on a headset or emulator is one button press. Escape or holding both grips stops the tour.
+
 ## PICO deployment
 
 A signed, verified, offline WebXR APK is on the GitHub Releases page at https://github.com/IsaiahN/Momentum-PICO/releases/latest. It bundles the whole game, including Box3D WASM and all CC0 music. On PICO OS 6 the system WebView provides immersive-vr WebXR. Rebuild it with node android/build-apk.mjs, as described in android/README.md. PICO_BUILD.md covers the Web App Runtime, the PICO CLI emulator workflow, and the Devpost checklist.

@@ -20,6 +20,8 @@ You can also capture the emulator window with OBS.
 
 If you have a PICO Space Pro headset, install the APK with adb and record the headset or passthrough view. That skips Hyper-V entirely.
 
+Easiest recording path: press AUTO DEMO in the hub. It runs a 110 second scripted tour of both games on its own, including Arcade, Blitz, Local Time, the elemental reactions, and the Ruin sandbox. Start your screen recorder, press AUTO DEMO, talk over it, and stop when it returns to the hub. Escape or holding both grips ends the tour early.
+
 ## Storyboard
 
 Target 2 minutes 30 seconds to 2 minutes 50 seconds.

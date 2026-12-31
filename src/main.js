@@ -12,6 +12,7 @@ import { BALLS, ballById } from './games/arcade/balls.js';
 import { ArcadeGame } from './games/arcade/game.js';
 import { LEVELS } from './games/localtime/levels.js';
 import { LocalTimeGame } from './games/localtime/game.js';
+import { DemoTour } from './demo-tour.js';
 
 const canvas = document.getElementById('viewport');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -56,6 +57,8 @@ const app = {
 
 const arcade = new ArcadeGame(app);
 const localtime = new LocalTimeGame(app);
+Object.assign(app, { arcade, localtime, launchArcade, launchLocalTime, toHub });
+const tour = new DemoTour(app);
 arcade.onComplete = showResult;
 localtime.onComplete = showResult;
 
@@ -207,6 +210,7 @@ $('play-localtime-vr').onclick = () => launchLocalTime({ level: +$('localtime-le
 $('play-ruin').onclick = () => launchLocalTime({ ruin: +$('ruin-seed').value || 42 });
 // In WebXR the DOM hub is not rendered, so ENTER VR launches a playable course directly.
 $('vr-global').onclick = () => launchArcade({ mode: 'campaign', level: Math.min(300, save.data.maxLevel) }, true);
+$('demo-btn').onclick = () => { audio.play('ui'); tour.start(); };
 $('mute-btn').onclick = () => {
   const m = music.toggleMute();
   audio.muted = m;
@@ -261,10 +265,10 @@ renderer.setAnimationLoop(now => {
     $('music-label').textContent = music.muted ? 'MUSIC MUTED' : music.label;
     if (app.active) hud.footer = `♪ CC0 · ${music.label}`;
   }
-  const input = xr.poll(dt);
+  const input = tour.tick(dt, xr.poll(dt));
   vrExitHold = input.bothGrips ? vrExitHold + dt : 0;
-  if (vrExitHold > 0.8 && app.active) { vrExitHold = 0; xr.exitVR(); toHub(); }
-  if (xr.keyPressed('Escape') && app.active) toHub();
+  if (vrExitHold > 0.8 && (app.active || tour.active)) { vrExitHold = 0; xr.exitVR(); tour.stop(); toHub(); }
+  if (xr.keyPressed('Escape') && (app.active || tour.active)) { tour.stop(); toHub(); }
   if (app.active === 'arcade') arcade.update(dt, input);
   else if (app.active === 'localtime') localtime.update(dt, input);
   else {
@@ -275,4 +279,4 @@ renderer.setAnimationLoop(now => {
 });
 
 // Expose a small debug hook for automated playtesting in Chrome.
-window.__MOMENTUM__ = { app, arcade, localtime, save, music, toHub, launchArcade, launchLocalTime };
+window.__MOMENTUM__ = { app, arcade, localtime, save, music, tour, toHub, launchArcade, launchLocalTime };
