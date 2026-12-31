@@ -128,7 +128,8 @@ export class CourseWorld {
     const b = this.biome;
     const wallMat = elementMaterial(b.wall);
     for (const side of [-1, 1]) {
-      const x = side * (halfW + 0.52) * TILE;
+      // Keep side walls strictly outside the outermost track tile (important on width-3 courses).
+      const x = side * (halfW + 0.68) * TILE;
       const zCenter = -(length * TILE) * 0.5;
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.35, length * TILE + 2), wallMat);
       mesh.position.set(x, 0.42, zCenter);

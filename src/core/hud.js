@@ -34,6 +34,10 @@ export class HUD {
 
   draw() {
     if (!this.renderFn) return;
+    // Throttle the 1280x720 HUD canvas texture upload to ~24 Hz in VR to save
+    // fill-rate and GPU bandwidth on PICO stand-alone hardware.
+    this._frame = (this._frame || 0) + 1;
+    if (this.xr.vrActive && this._frame % 3 !== 0) return;
     const g = this.ctx;
     g.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.renderFn(g, this.canvas.width, this.canvas.height);
