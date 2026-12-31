@@ -107,7 +107,12 @@ export class LocalTimePhysics {
         this.physics.setAwake(c.body, true);
         const v = this.physics.getVelocity(c.body);
         const damp = Math.pow(0.06 + 0.94 * lam, dt * 8);
-        this.physics.setVelocity(c.body, { x: v.x * damp, y: v.y * damp, z: v.z * damp });
+        let vx = v.x * damp, vy = v.y * damp, vz = v.z * damp;
+        // Speed cap keeps beam-driven couriers inside the play space.
+        const speed = Math.hypot(vx, vy, vz);
+        const MAX_SPEED = 5.5;
+        if (speed > MAX_SPEED) { const k = MAX_SPEED / speed; vx *= k; vy *= k; vz *= k; }
+        this.physics.setVelocity(c.body, { x: vx, y: vy, z: vz });
       }
     }
 

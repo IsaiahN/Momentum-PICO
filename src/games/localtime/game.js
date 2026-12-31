@@ -220,7 +220,9 @@ export class LocalTimeGame {
     if (beam.active) {
       for (const cl of this.ltp.clusters.values()) {
         if (cl.static || cl.lit < 0.08) continue;
-        const f = cl.lit * cl.mass * 8 * dt;
+        // Box3D integrates force over the step; do NOT multiply by dt here.
+        // Coefficient 11 beats static friction without launching couriers off the platform.
+        const f = cl.lit * cl.mass * 11;
         this.ltp.physics.applyForce(cl.body, {
           x: beam.direction.x * f,
           y: (beam.direction.y + 0.12) * f,

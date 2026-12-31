@@ -161,11 +161,13 @@ export class Physics {
   }
 
   setType(rec, type) {
+    if (rec.type === type) return;
     rec.type = type;
     if (rec.body) rec.body.setType(type);
   }
 
   setGravityScale(rec, scale) {
+    if (rec.gravityScale === scale) return;
     rec.gravityScale = scale;
     if (rec.body) rec.body.setGravityScale(scale);
   }

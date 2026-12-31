@@ -13,8 +13,8 @@ export const LEVELS = [
       { cells: boxCells(2, 2, 2, 'crimson', 0, 0, 0), position: { x: -2.2, y: 1.25, z: 0 }, kind: 'courier' },
       { cells: boxCells(3, 1, 2, 'terracotta', 0, 0, 0), position: { x: 2.0, y: 0.5, z: 0 }, kind: 'decor' },
     ],
-    anchors: [{ pos: { x: -2.2, y: -0.5, z: 0 }, radius: 1.2 }],
-    goal: { pos: { x: 2.0, y: 1.0, z: 0 }, radius: 1.1 },
+    anchors: [{ pos: { x: 2.0, y: -0.5, z: 0 }, radius: 1.4 }],
+    goal: { pos: { x: 2.0, y: 0.7, z: 0 }, radius: 1.5 },
   },
   {
     id: 2, name: 'THE BRIDGE', type: 'collapse',
@@ -41,7 +41,7 @@ export const LEVELS = [
       { cells: boxCells(1, 3, 3, 'ice', 0, 0, 0), position: { x: 0, y: 0.8, z: 0 } },
       { cells: boxCells(3, 1, 3, 'lava', 0, 0, 0), position: { x: 2.4, y: 0.3, z: 0 } },
     ],
-    anchors: [{ pos: { x: 0, y: -0.5, z: 0 }, radius: 1.4 }],
+    anchors: [{ pos: { x: 0, y: -0.5, z: 0 }, radius: 2.2 }],
     goal: { pos: { x: 2.4, y: 0.3, z: 0 }, radius: 1.4, requireElement: 'obsidian' },
   },
   {
@@ -56,7 +56,7 @@ export const LEVELS = [
       { cells: boxCells(1, 4, 1, 'wood', 0, 0, 0), position: { x: 0.4, y: 0.7, z: 0 } },
       { cells: boxCells(2, 1, 2, 'fire', 0, 0, 0), position: { x: -2.0, y: -0.2, z: 1.2 } },
     ],
-    anchors: [{ pos: { x: -2.0, y: -0.5, z: 0 }, radius: 1.2 }],
+    anchors: [{ pos: { x: 2.2, y: -0.5, z: 0 }, radius: 1.6 }],
     goal: { pos: { x: 2.2, y: 0.0, z: 0 }, radius: 1.3 },
   },
   {
@@ -83,7 +83,7 @@ export const LEVELS = [
       { cells: boxCells(4, 1, 1, 'metal', 0, 0, 0), position: { x: 0, y: 1.4, z: 0 } },
       { cells: boxCells(2, 3, 2, 'slate', 0, 0, 0), position: { x: 0, y: 0.3, z: 0 } },
     ],
-    anchors: [{ pos: { x: 0, y: -0.5, z: 0 }, radius: 1.2 }],
+    anchors: [{ pos: { x: 0, y: -0.5, z: 0 }, radius: 2.2 }],
     goal: { pos: { x: 2.6, y: 0.2, z: 0 }, radius: 1.3 },
   },
   {
@@ -116,7 +116,7 @@ export const LEVELS = [
       { cells: boxCells(2, 4, 2, 'steam', 0, 0, 0), position: { x: -1.5, y: 0.5, z: 0 }, static: true },
       { cells: boxCells(3, 1, 3, 'marble', 0, 0, 0), position: { x: 2.2, y: 2.8, z: 0 }, static: true },
     ],
-    anchors: [{ pos: { x: -1.5, y: -0.5, z: 0 }, radius: 1.2 }],
+    anchors: [{ pos: { x: -1.5, y: -0.5, z: 0 }, radius: 2.0 }],
     goal: { pos: { x: 2.2, y: 3.3, z: 0 }, radius: 1.3 },
   },
   {
@@ -130,7 +130,7 @@ export const LEVELS = [
       { cells: boxCells(2, 3, 2, 'ice', 0, 0, 0), position: { x: 1.0, y: 0.8, z: 0 } },
       { cells: boxCells(2, 2, 2, 'crimson', 0, 0, 0), position: { x: 1.0, y: 0.2, z: 0 }, kind: 'courier' },
     ],
-    anchors: [{ pos: { x: 1.0, y: -0.5, z: 0 }, radius: 1.3 }],
+    anchors: [{ pos: { x: 1.0, y: -0.5, z: 0 }, radius: 2.0 }],
     goal: { pos: { x: 3.4, y: 0.2, z: 0 }, radius: 1.3 },
   },
   {
@@ -144,7 +144,7 @@ export const LEVELS = [
       { cells: boxCells(2, 1, 2, 'crimson', 0, 0, 0), position: { x: 0, y: 3.6, z: 0 }, kind: 'courier' },
       { cells: boxCells(2, 4, 1, 'metal', 0, 0, 0), position: { x: 1.6, y: 1.2, z: 0 } },
     ],
-    anchors: [{ pos: { x: 0, y: -0.5, z: 0 }, radius: 1.4 }],
+    anchors: [{ pos: { x: 0, y: -0.5, z: 0 }, radius: 2.2 }],
     goal: { pos: { x: 0, y: 2.5, z: 0 }, radius: 1.5, minY: 2.0 },
   },
   {
@@ -160,7 +160,7 @@ export const LEVELS = [
       { cells: boxCells(2, 2, 2, 'lava', 0, 0, 0), position: { x: 1.4, y: 0.6, z: 0 } },
       { cells: boxCells(2, 2, 2, 'snow', 0, 0, 0), position: { x: 3.0, y: 0.6, z: 0 } },
     ],
-    anchors: [{ pos: { x: 0, y: -0.5, z: 0 }, radius: 1.5 }],
+    anchors: [{ pos: { x: 0, y: -0.5, z: 0 }, radius: 2.6 }],
     goal: { pos: { x: 1.4, y: 0.6, z: 0 }, radius: 1.4, requireElement: 'obsidian' },
   },
   {

@@ -171,8 +171,10 @@ export class LocalTimeRenderer {
       this.beamCone.scale.set(radius, radius, dist);
       this.beamSpot.visible = true;
       if (beam.hit) {
-        this.beamSpot.position.copy(beam.hit.point);
-        this.beamSpot.lookAt(beam.hit.point.clone().add(beam.hit.normal || new THREE.Vector3(0, 1, 0)));
+        const hp = new THREE.Vector3(beam.hit.point.x, beam.hit.point.y, beam.hit.point.z);
+        const hn = beam.hit.normal ? new THREE.Vector3(beam.hit.normal.x, beam.hit.normal.y, beam.hit.normal.z) : new THREE.Vector3(0, 1, 0);
+        this.beamSpot.position.copy(hp);
+        this.beamSpot.lookAt(hp.clone().add(hn));
         this.beamSpot.scale.setScalar(Math.max(0.6, radius * 0.5));
       } else this.beamSpot.visible = false;
     } else {

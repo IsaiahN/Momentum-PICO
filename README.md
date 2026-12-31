@@ -41,7 +41,7 @@ npm run test:levels
 ```
 
 Desktop controls: `WASD`/arrows roll, `SPACE` jump, `SHIFT` spin dash, `Z` rewind, mouse look (click to lock), `LMB` primary beam, `1-6` instruments, `R` restart, `ESC` hub.
-PICO VR: trigger = primary/beam/jump, grip = spin dash, thumbsticks = roll/aim; the HUD is rendered both as a desktop canvas overlay and as an in-world plane during WebXR sessions.
+PICO VR: trigger = primary/beam/jump, grip = spin dash, thumbsticks = roll/aim, **hold both grips 1s = exit to hub**; the HUD is rendered both as a desktop canvas overlay and as an in-world plane during WebXR sessions.
 
 ## PICO deployment
 

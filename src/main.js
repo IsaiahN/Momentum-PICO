@@ -252,6 +252,7 @@ app.setCamera(0, 6, 12, 0, -0.12);
 
 let last = performance.now();
 let lastMusicLabel = '';
+let vrExitHold = 0;
 renderer.setAnimationLoop(now => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
@@ -261,6 +262,8 @@ renderer.setAnimationLoop(now => {
     if (app.active) hud.footer = `♪ CC0 · ${music.label}`;
   }
   const input = xr.poll(dt);
+  vrExitHold = input.bothGrips ? vrExitHold + dt : 0;
+  if (vrExitHold > 0.8 && app.active) { vrExitHold = 0; xr.exitVR(); toHub(); }
   if (xr.keyPressed('Escape') && app.active) toHub();
   if (app.active === 'arcade') arcade.update(dt, input);
   else if (app.active === 'localtime') localtime.update(dt, input);

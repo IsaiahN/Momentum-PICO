@@ -97,12 +97,12 @@ export class XRInput {
   poll(dt = 1 / 60) {
     const out = {
       moveX: 0, moveZ: 0, jump: false, primary: false, secondary: false,
-      lookX: 0, lookY: 0, beam: null, vr: this.vrActive,
+      bothGrips: false, lookX: 0, lookY: 0, beam: null, vr: this.vrActive,
     };
     if (this.vrActive) {
       const session = this.renderer.xr.getSession();
       if (session) {
-        let i = 0;
+        let i = 0, grips = 0;
         for (const src of session.inputSources) {
           const gp = src.gamepad;
           if (!gp) { i++; continue; }
@@ -112,6 +112,7 @@ export class XRInput {
           const sx = dead(stick[0]), sy = dead(stick[1]);
           const primary = !!(gp.buttons[0]?.pressed || gp.buttons[1]?.pressed);
           const secondary = !!gp.buttons[2]?.pressed;
+          if (secondary) grips++;
           const trigger = gp.buttons[0]?.value ?? 0;
           // Right hand steers; left hand also accepts stick input
           if (src.handedness === 'right' || i === 0) {
@@ -138,6 +139,7 @@ export class XRInput {
           i++;
         }
       }
+      out.bothGrips = grips >= 2;
       out.moveX = Math.max(-1, Math.min(1, out.moveX));
       out.moveZ = Math.max(-1, Math.min(1, out.moveZ));
       return out;

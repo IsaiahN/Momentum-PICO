@@ -16,10 +16,10 @@ export class HUD {
     this.texture = new THREE.CanvasTexture(this.canvas);
     this.texture.colorSpace = THREE.SRGBColorSpace;
     this.plane = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.4, 0.7875),
-      new THREE.MeshBasicMaterial({ map: this.texture, transparent: true, depthTest: false, depthWrite: false })
+      new THREE.PlaneGeometry(1.05, 0.59),
+      new THREE.MeshBasicMaterial({ map: this.texture, transparent: true, opacity: 0.9, depthTest: false, depthWrite: false })
     );
-    this.plane.position.set(0, -0.05, -1.4);
+    this.plane.position.set(0, -0.22, -1.8);
     this.plane.renderOrder = 999;
     this.plane.visible = false;
     xr.camera.add(this.plane);
