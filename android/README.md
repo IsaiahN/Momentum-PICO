@@ -1,6 +1,6 @@
 # Offline WebXR APK for PICO OS 6
 
-`MainActivity.java` is a minimal Android WebView shell that bundles the built web game (`dist/`) under `assets/web/` and serves it from a secure, same-origin virtual HTTPS URL (`https://momentum.local/`). This gives WebXR, `fetch()` of `music/CREDITS.json`, and Box3D WASM loading with **no network connection**. PICO OS 6's system WebView implements the full WebXR Device API (`immersive-vr`, `local-floor`, gamepads, hand-tracking).
+MainActivity.java is a minimal Android WebView shell. It bundles the built web game (dist) under assets/web and serves it from a secure virtual HTTPS URL at https://momentum.local/. That gives WebXR, fetch of music/CREDITS.json, and Box3D WASM loading with no network connection. PICO OS 6's system WebView implements the full WebXR Device API, including immersive-vr, local-floor, gamepads, and hand tracking.
 
 ## Rebuild the signed APK
 

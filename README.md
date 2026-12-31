@@ -1,74 +1,55 @@
-# MOMENTUM — PICO Space Program
+# Momentum
 
-> *"It's the fast-paced puzzle game that tests your timing and your skill! Spin & bounce through challenging levels while evading perilous pillars. Can you master your momentum?"*
-> — Original **Momentum** (2020) by Isaiah Nwukor / Orbanox Games, [Meta Quest store](https://www.meta.com/experiences/momentum/1715044728551108/)
+It's the fast-paced puzzle game that tests your timing and your skill! Spin and bounce through challenging levels while evading perilous pillars. Can you master your momentum?
 
-Two spatial physics games in one WebXR project, built for the [PICO Space Program: Build with AI](https://pico-space-program.devpost.com/).
+That's the copy from the original Momentum page on Meta Quest. I built that game in 2020 with Orbanox Games for Oculus Go. It had 8 levels, a rolling ball, wall bounces, and pillars you had to read before you committed. This build brings it to PICO OS 6 and gives it room to grow.
 
-**Stack:** [Three.js](https://threejs.org/) rendering · [Box3D](https://github.com/erincatto/box3d) by Erin Catto via [`box3d-wasm`](https://github.com/monteslu/box3d-wasm) · custom local-time, bond, stress and elemental solvers · WebXR / PICO OS 6 Web App Runtime. No Unity, no external asset downloads required at runtime (all textures, icons and audio are generated locally).
+There are two games here. Both run on Three.js and Box3D by Erin Catto, with a custom solver for local time, bonds, and elemental reactions. Everything is bundled in one offline APK. The 9 music tracks are public domain under CC0 from nullrights.com, with a genre filter in the hub, so there's no copyrighted music in the build or the demo.
 
----
+## Momentum: Arcade
 
-## Game 01 — MOMENTUM: ARCADE (port + expansion)
+This is the port of IsaiahN/Momentum-VR-Game, expanded from 8 levels to 300. The first 8 keep the original pacing. Levels 9 through 300 move across 10 biomes, with moving pillars, rotating sweepers, bounce walls, gaps, checkpoints, and par times. Every level has a validated safe corridor.
 
-A full WebXR port and major expansion of [`IsaiahN/Momentum-VR-Game`](https://github.com/IsaiahN/Momentum-VR-Game) (Unity 2018 / Oculus Go, 8 scenes).
+Blitz mode generates a fresh course every time you press play. There's a daily seed, an endless run, and a 10-card modifier deck (Low Gravity, High Gravity, Mini Ball, Giant Ball, Firestorm, Blizzard, Overdrive, Time Warp, Gold Rush, and Pure Momentum).
 
-- **Campaign · 300 levels.** Levels 1–8 reconstruct the original Oculus Go courses; levels 9–300 progress through 10 elemental biomes (Sunlit Causeway, Glacier Run, Ember Foundry, Ashfall Ridge, Tidal Basin, Crystal Spire, Nebula Deck, Magma Core, Frostbound Vault, Solstice Crown) with deterministic seeds, moving pillars, rotating sweepers, bounce walls, gaps, checkpoints and par times. Every level has a validated safe corridor.
-- **Blitz / Arcade mode.** Computational generator producing fresh seeded stages with a 10-card modifier deck (Low Gravity, High Gravity, Mini Ball, Giant Ball, Firestorm, Blizzard, Overdrive, Time Warp, Gold Rush, Pure Momentum), streak multiplier, daily seed and endless stage progression.
-- **Elemental physics.** Snow (slippery spray), ice (near-frictionless), water (drag + buoyancy), fire (burn timer), lava (instant respawn unless heat-resistant), wind (lateral force), steam (updraft), plus biome ambient particles and surface-specific audio.
-- **Personal balls & Ball Hunt.** 12 equippable balls with distinct mass, friction, bounce, spin torque, trail and elemental resistance; 5 hidden "lost balls" per level unlock the collection. Inspired by Mighty Coconut's *Walkabout Mini Golf*, *Marble It Up! Ultra* and *Super Monkey Ball: Banana Rumble*.
-- **Momentum controls.** Roll with force + rolling torque, jump, wall-bumper launch, **Spin Dash** (only charges while already rolling), and a 2-second **Rewind** assist. Rank S/A/B/C from par time, hunt collectibles and respawns.
+The elements change how the ball handles. Snow sprays and slows you, ice is close to frictionless, water adds drag and lift, fire burns if you stay in it, lava ends the run, wind pushes sideways, and steam lifts you up. Sound effects are generated per surface so you can hear what you're rolling on.
 
-## Game 02 — MOMENTUM: LOCAL TIME (brand new)
+You can pick from 12 personal balls. Each has its own weight, friction, bounce, spin, trail, and elemental resistance, which usually shows up right away in how it rolls. There are 5 hidden lost balls per level, and finding them unlocks the rest. Spin dash extends the speed you already have, and Z rewinds a couple of seconds. Ranks run from S to C based on par time, lost balls, and respawns.
 
-*"Time only moves wherever you shine a flashlight."*
+## Momentum: Local Time
 
-- Voxel rigid-body structures greedy-meshed into compound Box3D bodies with a custom **local-time solver**: clusters in shadow are frozen kinematic colliders; clusters inside the flashlight cone wake with local clock λ ∈ [0,1], fall, collide and fracture.
-- **Elemental phase reactions** happen only where time flows: fire burns wood and melts ice into water; snow and water cool lava into obsidian + steam; fire + water becomes steam. A structural bond/stress solver lets you weld, brace and collapse arrangements — *same atoms, different bond, different thing*.
-- **Six instruments:** `1` Lumen (time + gentle lumen pressure), `2` Import (grab/place), `3` Bond (weld), `4` Pulse (impulse), `5` Scan (per-slot residual ledger), `6` Phase (invert time into shadow). `SPACE` global freeze.
-- **12 crafted surveys** plus a **Procedural Ruin Sandbox** with seeded destructible towers, and BITS / ACTIONS budgets that are never summed.
+Time only moves where you shine the flashlight. Point it at a stack of voxels and that stack wakes up. It falls, it hits, it breaks, and it reacts. Everything outside the beam stays frozen, right where you left it.
 
----
+Voxel structures are meshed into Box3D compound rigid bodies. Lit clusters run on a local clock from 0 to 1. Frozen clusters stay as immovable colliders. Fire burns wood and melts ice into water. Snow and water cool lava into obsidian and steam. Fire and water make steam. Reactions only happen where time is moving.
 
-## Run locally
+There are 6 instruments. Press 1 for Lumen, 2 to Import or grab a cluster, 3 to Bond two clusters, 4 to Pulse, 5 to Scan the per-slot residuals, and 6 to Phase, which inverts time into the shadow. Space freezes the whole room. BITS and ACTIONS are kept separate, as two different budgets. There are 12 crafted surveys and a Procedural Ruin sandbox with seeded destructible towers.
 
-```bash
+## Run it locally
+
 npm install
-npm run dev       # http://127.0.0.1:5173
-npm run build     # produces ./dist
-npm run preview   # http://127.0.0.1:4173
+npm run dev
+npm run build
+npm run preview
 npm run test:levels
-```
 
-Desktop controls: `WASD`/arrows roll, `SPACE` jump, `SHIFT` spin dash, `Z` rewind, mouse look (click to lock), `LMB` primary beam, `1-6` instruments, `R` restart, `ESC` hub.
-PICO VR: trigger = primary/beam/jump, grip = spin dash, thumbsticks = roll/aim, **hold both grips 1s = exit to hub**; the HUD is rendered both as a desktop canvas overlay and as an in-world plane during WebXR sessions.
+The dev server runs at http://127.0.0.1:5173 and the preview server at http://127.0.0.1:4173.
+
+Desktop controls: WASD or arrows to roll, Space to jump, Shift to spin dash, Z to rewind, mouse look with click to lock, left click for the primary action, 1 through 6 for instruments, R to restart, Escape for the hub.
+
+PICO VR controls: trigger for primary, beam, or jump, grip for spin dash, thumbsticks to roll and aim, and hold both grips for a second to go back to the hub. The HUD shows up on your desktop screen and as a small plane in front of you in VR.
 
 ## PICO deployment
 
-A signed, verified, offline WebXR APK is available on the [GitHub Releases](https://github.com/IsaiahN/Momentum-PICO/releases/latest) page (`com.orbanox.momentum`, ~9.7 MiB). It bundles the entire game including Box3D WASM and all CC0 music; on PICO OS 6 the system WebView provides `immersive-vr` WebXR. Rebuild with `node android/build-apk.mjs` (see [android/README.md](android/README.md)). See [PICO_BUILD.md](PICO_BUILD.md) for PICO OS 6 Web App Runtime, PICO CLI emulator workflow, and Devpost submission instructions.
+A signed, verified, offline WebXR APK is on the GitHub Releases page at https://github.com/IsaiahN/Momentum-PICO/releases/latest. It bundles the whole game, including Box3D WASM and all CC0 music. On PICO OS 6 the system WebView provides immersive-vr WebXR. Rebuild it with node android/build-apk.mjs, as described in android/README.md. PICO_BUILD.md covers the Web App Runtime, the PICO CLI emulator workflow, and the Devpost checklist.
 
-## AI-assisted disclosure
+## CC0 music
 
-Built with OpenCode using frontier AI coding agents (Claude-class models), alongside the PICO CLI/WebXR documentation, `box3d-wasm` API verification in Node, and real-Chrome playtesting. Research inputs: the official Momentum Meta store description, Devpost rules, PICO Developer site, r/accelerate local-time flashlight post, Erin Catto's Box3D, Mighty Coconut / Marble It Up! / Banana Rumble mechanics, and the Tether figures for system design.
+All 9 tracks in public/music/ are CC0 1.0 from nullrights.com. Every recording there is dedicated to the public domain, so you can use it anywhere without attribution. Credits are still included in public/music/CREDITS.json along with the source and genre filter URLs. The hub lets you filter by Chiptune, Ambient, Electronic, or Dungeon Synth, or leave it on the context mix that picks per game.
 
-## CC0 / Public-Domain Music
+## Built with AI
 
-Bundled from [nullrights.com](https://nullrights.com/) — every recording is dedicated to the public domain under **CC0 1.0** (use anywhere, no attribution required; credits included anyway in `public/music/CREDITS.json`). Tracks are downloaded locally so the game works offline on PICO. Use the **Music Genre** selector in the hub to filter by `Chiptune`, `Ambient`, `Electronic` or `Dungeon Synth` (or `All (context mix)` for automatic per-mode playlists: Arcade/Blitz = energetic chiptune & dark electronic, Local Time = ambient & dungeon synth, Hub = relaxing ambient), adjust volume, or skip tracks.
-
-| File | Title | Artist | Genre | Source |
-|---|---|---|---|---|
-| `komiku-skate.ogg` | Komiku - 04 - Skate | Komiku | Chiptune | [CC0](https://nullrights.com/download/8f9nkvi38l) |
-| `slime-hero.ogg` | Slime Hero | Louswan | Chiptune | [CC0](https://nullrights.com/download/qbj6udd0ny) |
-| `sky.mp3` | Sky | Guy G. Gamerson | Chiptune | [CC0](https://nullrights.com/download/893h6rozj1) |
-| `sabotage.mp3` | sabotage | Tsorthan Grove | Electronic | [CC0](https://nullrights.com/download/v9x56ty5uf) |
-| `alone-with-the-stars.mp3` | Alone with the Stars | Tsorthan Grove | Ambient | [CC0](https://nullrights.com/download/oh09xc9njp) |
-| `neon-sky.mp3` | Neon Sky | Tsorthan Grove | Ambient | [CC0](https://nullrights.com/download/eyojq2436g) |
-| `somethings-change.mp3` | somethings change | Tsorthan Grove | Ambient | [CC0](https://nullrights.com/download/retmdudaw8) |
-| `wehavetimew.mp3` | WeHaveTimeW | KiluaBoy | Dungeon Synth | [CC0](https://nullrights.com/download/m6drmvzf8p) |
-| `bit-dungeon-loop.mp3` | bit dungeon loop | Tsorthan Grove | Dungeon Synth | [CC0](https://nullrights.com/download/8kescb9pkb) |
-
-Nullrights genre filters used: `?genreAuto=Electronic&duration=u1&instrumental=1&bpm=veryfast`, `?subgenre=Chiptune&instrumental=1&duration=u1`, `?subgenre=Ambient&instrumental=1&duration=1-3`, `?subgenre=Dungeon+Synth&instrumental=1`. Sound effects and all textures/icons are procedurally generated by this repository.
+I used OpenCode with frontier AI coding agents (Claude-class models), alongside the PICO CLI and the official WebXR docs. The agents wrote the rendering and physics code, the level generators, the procedural textures and sound effects, and the APK wrapper. I checked the Box3D API in Node, ran level and reaction checks, and played both games in Chrome while watching for console errors.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Box3D is Copyright (c) Erin Catto, MIT; its upstream license ships with the `box3d-wasm` package. Music is CC0 1.0 as documented above.
+MIT, see LICENSE. Box3D is by Erin Catto, MIT, and its upstream license ships with the box3d-wasm package. The music is CC0 1.0 as listed above.

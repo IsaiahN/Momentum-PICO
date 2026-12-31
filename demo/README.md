@@ -1,50 +1,56 @@
-# Demo video & social post kit
+# Demo video and social post
 
-Devpost requires a **public YouTube video under 3 minutes** showing the app really running on the PICO Platform or the official PICO emulator (no AI-generated footage), plus at least one public post on X / LinkedIn / Instagram / TikTok / YouTube.
+Devpost wants a public YouTube video under 3 minutes showing the app really running on PICO or the official emulator. No AI generated footage. You also need at least one public post on X, LinkedIn, Instagram, TikTok, or YouTube.
 
 ## Record on the official PICO emulator
 
-```powershell
-# PICO Emulator 6.3.1 is installed; on Windows enable Hyper-V in an elevated shell + reboot first:
+PICO Emulator 6.3.1 is installed. On Windows, enable Hyper-V in an elevated PowerShell session and reboot first. There is no way to load the Windows hypervisor without a restart.
+
 Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+
+After the reboot:
+
 $env:PICO_HOME = 'C:\Users\Admin\AppData\Local\PICO\sdk'
 pico-cli emulator start
 adb install -r releases\Momentum-PICO.apk
 pico-cli app launch com.orbanox.momentum
-pico-cli capture screenshot      # or pico-cli capture video / OBS window capture
-```
+pico-cli capture screenshot
 
-Storyboard (target 2:30–2:50):
+You can also capture the emulator window with OBS.
 
-| Time | Scene |
-|---|---|
-| 0:00–0:15 | Hub: MOMENTUM title, original Meta description, two game cards, CC0 music genre selector |
-| 0:15–0:55 | Arcade Level 1: roll with stick/WASD, jump, wall-bumper launch, collect a lost ball, Spin Dash, Rewind |
-| 0:55–1:25 | Blitz / Arcade: start Daily Seed with Firestorm or Low Gravity modifier; show snow/ice/fire/lava reactions |
-| 1:25–1:45 | Ball Garage: switch personal balls; show distinct trail/feel and Ball Hunt unlock counter |
-| 1:45–2:35 | Local Time: frozen voxel room, sweep flashlight to wake clusters, melt ice with fire, cool lava with snow, Bond/Pulse, ground anchors |
-| 2:35–2:50 | VR immersive view + repo / AI-assisted workflow mention |
+If you have a PICO Space Pro headset, install the APK with adb and record the headset or passthrough view. That skips Hyper-V entirely.
 
-## Paste-ready AI-assisted disclosure (Devpost)
+## Storyboard
 
-> Built with OpenCode using frontier AI coding agents (Claude-class models) alongside the PICO CLI and official WebXR documentation. AI agents authored the Three.js + Box3D (box3d-wasm) engine, custom local-time/bond/elemental solvers, 300-level deterministic generator, Blitz procedural deck, 12 personal balls, procedural canvas textures and WebAudio SFX, and the offline WebXR APK wrapper. Verification included Node API probes of Box3D, deterministic level-solvability checks (`npm run test:levels`), and real-Chrome playtesting with console error checks. Music is 9 CC0 1.0 tracks from nullrights.com; no copyrighted material is used.
+Target 2 minutes 30 seconds to 2 minutes 50 seconds.
 
-## Paste-ready X / LinkedIn post
+0:00 to 0:15. Hub, Momentum title, the original Meta copy, two game cards, CC0 music genre selector.
+0:15 to 0:55. Arcade Level 1. Roll with the stick or WASD, jump, launch off a wall bumper, collect a lost ball, spin dash, rewind.
+0:55 to 1:25. Blitz mode. Start a Daily Seed with Firestorm or Low Gravity, show snow, ice, fire, and lava.
+1:25 to 1:45. Ball Garage. Switch balls and show the trail and feel change, plus the Ball Hunt counter.
+1:45 to 2:35. Local Time. Frozen voxel room, sweep the flashlight to wake clusters, melt ice with fire, cool lava with snow, bond or pulse a structure, check the ground anchors.
+2:35 to 2:50. VR view, plus a short mention of the repo and how you built it with AI agents.
 
-> Momentum is now on PICO OS 6: two WebXR physics games in one build.
->
-> 1) Momentum: Arcade — the port and expansion of my 2020 Oculus Go game: 300 levels, procedural Blitz mode, snow/fire/lava/ice/water/wind physics, 12 personal balls and a Ball Hunt.
->
-> 2) Momentum: Local Time — brand new: time only moves where you shine the flashlight. Voxel rigid bodies (Three.js + Box3D by Erin Catto + custom local-time solver) freeze in shadow, wake in light, fracture and react elementally.
->
-> Built with AI agents for @PICOXR Space Program. MIT repo + signed APK: https://github.com/IsaiahN/Momentum-PICO
->
-> #PICOSpaceProgram #BuildWithAI #WebXR #ThreeJS #Box3D
+## Paste ready AI disclosure
 
-## Devpost submission fields
+I used OpenCode with frontier AI coding agents (Claude-class models), alongside the PICO CLI and the official WebXR docs. The agents wrote the Three.js and Box3D engine code, the custom local-time and elemental solvers, the 300-level generator, the Blitz deck, the procedural textures and sound effects, and the offline APK wrapper. I verified the Box3D API in Node, ran deterministic level and reaction checks, and played both games in Chrome while checking for console errors. The music is 9 CC0 1.0 tracks from nullrights.com.
 
-- Repository: https://github.com/IsaiahN/Momentum-PICO
-- APK: https://github.com/IsaiahN/Momentum-PICO/releases/download/v1.0.0/Momentum-PICO.apk
-- Testing instructions: README.md + PICO_BUILD.md + android/README.md
-- Demo video: (add public YouTube URL after recording)
-- Suggested categories: Best XR Game Port (Emulator/Headset), Best Use of Frontier Models, Best Use of Agentic Workflow, Most Viral on Social
+## Paste ready social post
+
+It's the fast-paced puzzle game that tests your timing and your skill! Spin and bounce through challenging levels while evading perilous pillars. Can you master your momentum?
+
+Momentum is on PICO OS 6 now. That's the original 2020 Oculus Go game I built with Orbanox Games, ported and expanded with 300 levels, procedural Blitz runs, snow, ice, fire, lava, water and wind, 12 personal balls, and a ball hunt.
+
+There's a second game in the same build too. Momentum: Local Time is brand new. Time only moves where you shine the flashlight, so voxel structures freeze in shadow, wake in light, break apart, and react to the elements.
+
+Built with Three.js, Box3D by Erin Catto, a custom local-time solver, and AI coding agents for the PICO Space Program. Code and signed APK: https://github.com/IsaiahN/Momentum-PICO
+
+#PICOSpaceProgram #BuildWithAI #WebXR
+
+## Devpost fields
+
+Repository: https://github.com/IsaiahN/Momentum-PICO
+APK: https://github.com/IsaiahN/Momentum-PICO/releases/download/v1.0.0/Momentum-PICO.apk
+Testing instructions: README.md and PICO_BUILD.md
+Demo video: add the public YouTube URL once recorded
+Suggested categories: Best XR Game Port (Emulator Project), Best Use of Agentic Workflow, Best Use of Frontier Models
