@@ -37,12 +37,12 @@ export const LEVELS = [
     bits: 16, actions: 10,
     ground: boxCells(14, 1, 8, 'slate', -7, -2, -4),
     clusters: [
-      { cells: boxCells(2, 2, 2, 'fire', 0, 0, 0), position: { x: -2.4, y: 1.0, z: 0 } },
+      { cells: boxCells(2, 2, 2, 'fire', 0, 0, 0), position: { x: -1.6, y: 1.0, z: 0 } },
       { cells: boxCells(1, 3, 3, 'ice', 0, 0, 0), position: { x: 0, y: 0.8, z: 0 } },
-      { cells: boxCells(3, 1, 3, 'lava', 0, 0, 0), position: { x: 2.4, y: 0.3, z: 0 } },
+      { cells: boxCells(3, 1, 3, 'lava', 0, 0, 0), position: { x: 1.6, y: 0.3, z: 0 } },
     ],
     anchors: [{ pos: { x: 0, y: -0.5, z: 0 }, radius: 2.2 }],
-    goal: { pos: { x: 2.4, y: 0.3, z: 0 }, radius: 1.4, requireElement: 'obsidian' },
+    goal: { pos: { x: 1.6, y: 0.3, z: 0 }, radius: 1.4, requireElement: 'obsidian' },
   },
   {
     id: 4, name: 'EMBER VAULT', type: 'courier',
