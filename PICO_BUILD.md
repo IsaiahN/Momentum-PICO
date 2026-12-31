@@ -9,6 +9,16 @@ PICO OS 6 includes a Web App Runtime with WebSpatial Runtime and WebXR (`immersi
    `npm run preview` → `http://127.0.0.1:4173/`
 3. Open the URL in PICO Browser or the PICO OS 6 Web App Runtime, then choose **ENTER VR** (or any "PLAY IN VR" button).
 
+**Official PICO Emulator (v6.3.1 installed):** Windows requires Hyper-V + CPU virtualization (VT-x/AMD-V in BIOS). If `pico-cli emulator start` fails with "hyperv is no enable", run in an elevated PowerShell session:
+```powershell
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+# then REBOOT, and:
+$env:PICO_HOME = 'C:\Users\Admin\AppData\Local\PICO\sdk'
+pico-cli emulator start
+adb install -r releases\Momentum-PICO.apk
+pico-cli app launch com.orbanox.momentum
+```
+
 ## 2. Official PICO CLI + emulator workflow
 
 ```powershell
