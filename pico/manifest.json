@@ -11,7 +11,7 @@
   "theme_color": "#f5a65b",
   "categories": ["games", "entertainment"],
   "icons": [
-    { "src": "/assets/momentum-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/momentum-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ],
   "xr": {
     "features": ["immersive-vr", "local-floor", "gamepads", "hand-tracking"],

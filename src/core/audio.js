@@ -4,8 +4,13 @@ export class Audio {
     this.ctx = null;
     this.muted = false;
     this.master = null;
+    this.gesture = false;
+    for (const ev of ['pointerdown', 'keydown', 'touchstart']) {
+      window.addEventListener(ev, () => { this.gesture = true; }, { once: true });
+    }
   }
   ensure() {
+    if (!this.gesture) return;
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
