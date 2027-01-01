@@ -6,6 +6,44 @@ That's the copy from the original Momentum page on Meta Quest. I built that game
 
 There are two games here. Both run on Three.js and Box3D by Erin Catto, with a custom solver for local time, bonds, and elemental reactions. Everything is bundled in one offline APK. The 9 music tracks are public domain under CC0 from nullrights.com, with a genre filter in the hub, so there's no copyrighted music in the build or the demo.
 
+![Momentum: Arcadia Dash rolling down the Sky Causeway](assets/screenshots/arcade-sky-causeway.jpg)
+
+The classic corridor comes from the original game's textures. The blue cloudstone floor, charcoal pillars, cyan arches, dry-brush wordmark, and faceted cyan marble are all rebuilt from the 2020 Unity project.
+
+## Screenshots
+
+Sky Causeway, the original blue cloudstone corridor:
+
+![Sky Causeway](assets/screenshots/arcade-sky-causeway.jpg)
+
+Ember Pass, with fire and lava tiles:
+
+![Ember Pass](assets/screenshots/arcade-ember-foundry.jpg)
+
+Glacier Run, snow and ice:
+
+![Glacier Run](assets/screenshots/arcade-glacier-run.jpg)
+
+A Blitz stage with the Firestorm modifier:
+
+![Blitz Firestorm](assets/screenshots/arcade-blitz-firestorm.jpg)
+
+Local Time, where time moves only inside the light:
+
+![Local Time First Light](assets/screenshots/local-time-first-light.jpg)
+
+Local Time, melting an ice dam:
+
+![Local Time Ice Dam](assets/screenshots/local-time-ice-dam.jpg)
+
+The hub, with both games and the CC0 music filter:
+
+![Hub](assets/screenshots/hub.jpg)
+
+Ball Garage, with the 12 personal balls:
+
+![Ball Garage](assets/screenshots/ball-garage.jpg)
+
 ## Momentum: Arcade
 
 This is the port of IsaiahN/Momentum-VR-Game, expanded from 8 levels to 300. The first 8 keep the original pacing. Levels 9 through 300 move across 10 biomes, with moving pillars, rotating sweepers, bounce walls, gaps, checkpoints, and par times. Every level has a validated safe corridor.
