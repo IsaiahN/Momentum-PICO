@@ -87,9 +87,11 @@ run(JAVA, ['-Xmx1024M', '-cp', d8Jar, 'com.android.tools.r8.D8', '--release', '-
   '--lib', androidJar, '--output', dexDir, ...classFiles]);
 
 console.log('=== 4/6 Linking APK ===');
+const resZip = path.join(buildDir, 'res.zip');
+run(AAPT2, ['compile', '--dir', path.join(root, 'android', 'res'), '-o', resZip]);
 const unsigned = path.join(buildDir, 'momentum-unsigned.apk');
 run(AAPT2, ['link', '--manifest', path.join(root, 'android', 'AndroidManifest.xml'),
-  '-I', androidJar, '-A', path.join(buildDir, 'assets'), '--auto-add-overlay', '-o', unsigned]);
+  '-I', androidJar, '-R', resZip, '-A', path.join(buildDir, 'assets'), '--auto-add-overlay', '-o', unsigned]);
 if (process.platform === 'win32') {
   run('python', [path.join(root, 'android', 'normalize-apk.py'), unsigned]);
 }

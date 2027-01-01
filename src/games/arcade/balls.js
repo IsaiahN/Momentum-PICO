@@ -3,7 +3,7 @@
  * Marble It Up! Ultra's loadout: every ball changes feel, not just appearance.
  */
 export const BALLS = [
-  { id: 'classic',  name: 'CLASSIC MARBLE',  color: 0xf3ead6, accent: 0xd9ad66, mass: 1.00, friction: 0.62, restitution: 0.28, torque: 1.00, resist: {},                                   trail: 0xffe6b0, unlock: 0,  desc: 'The original Momentum marble. Balanced spin and bounce.' },
+  { id: 'classic',  name: 'CLASSIC CYAN',    color: 0x2fb8d6, accent: 0x123b56, mass: 1.00, friction: 0.62, restitution: 0.28, torque: 1.00, resist: {},                                   trail: 0x6ce8f5, unlock: 0,  desc: 'The faceted cyan marble from the original Momentum. Balanced spin and bounce.' },
   { id: 'cobalt',   name: 'COBALT SPIN',     color: 0x3e72b4, accent: 0xa8d8ff, mass: 0.92, friction: 0.50, restitution: 0.34, torque: 1.25, resist: { ice: 0.15 },                         trail: 0x6fbaff, unlock: 4,  desc: 'Extra torque for tight corners; grips ice better.' },
   { id: 'ember',    name: 'EMBER CORE',      color: 0xff6a2b, accent: 0xffd16b, mass: 1.05, friction: 0.66, restitution: 0.30, torque: 1.05, resist: { fire: 0.25, lava: 0.35 },           trail: 0xff8b3d, unlock: 8,  desc: 'Heat-resistant shell. Shrugs off fire and brief lava contact.' },
   { id: 'glacier',  name: 'GLACIER ORB',     color: 0x9ad9f5, accent: 0xffffff, mass: 0.96, friction: 0.34, restitution: 0.38, torque: 1.00, resist: { ice: 0.20, snow: 0.20 },            trail: 0xc9f2ff, unlock: 12, desc: 'Carves its own line across snow and ice.' },

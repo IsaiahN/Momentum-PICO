@@ -9,7 +9,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:label="Momentum"
+        android:label="Momentum: Arcadia Dash"
+        android:icon="@drawable/ic_launcher"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
         android:hardwareAccelerated="true"
         android:usesCleartextTraffic="false">

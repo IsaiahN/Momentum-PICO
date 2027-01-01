@@ -17,7 +17,7 @@ export const ELEMENTS = {
   metal:    { label: 'BRASS',    color: 0xd9ad66, rough: 0.30, metal: 0.82, friction: 0.42, restitution: 0.34, density: 2.1, strength: 110,density3d: 2.1 },
   glass:    { label: 'GLASS',    color: 0x7bc2e8, rough: 0.14, metal: 0.10, friction: 0.16, restitution: 0.20, density: 0.8, strength: 14, density3d: 0.8 },
   obsidian: { label: 'OBSIDIAN', color: 0x33293d, rough: 0.22, metal: 0.12, friction: 0.24, restitution: 0.18, density: 2.0, strength: 105,density3d: 2.0 },
-  marble:   { label: 'MARBLE',   color: 0xefe6d3, rough: 0.36, metal: 0.04, friction: 0.45, restitution: 0.30, density: 1.35,strength: 70, density3d: 1.35 },
+  marble:   { label: 'MARBLE',   color: 0xe7f1f7, rough: 0.32, metal: 0.06, friction: 0.45, restitution: 0.30, density: 1.35,strength: 70, density3d: 1.35 },
   terracotta:{ label: 'TERRACOTTA', color: 0xc26b4d, rough: 0.82, metal: 0.0, friction: 0.72, restitution: 0.10, density: 1.25,strength: 58, density3d: 1.25 },
   cobalt:   { label: 'COBALT',   color: 0x3e72b4, rough: 0.35, metal: 0.08, friction: 0.55, restitution: 0.22, density: 1.1, strength: 36, density3d: 1.1 },
   slate:    { label: 'SLATE',    color: 0x4a5a6b, rough: 0.90, metal: 0.04, friction: 0.74, restitution: 0.08, density: 1.6, strength: 80, density3d: 1.6 },

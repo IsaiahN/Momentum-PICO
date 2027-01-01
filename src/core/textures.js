@@ -100,8 +100,16 @@ function baseTexture(key) {
         for (let x = 0; x < size; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, size); g.stroke(); }
       }
       if (key === 'marble') {
-        g.strokeStyle = 'rgba(90,80,70,0.14)'; g.lineWidth = 2;
-        for (let i = 0; i < 12; i++) {
+        // Cloud-like blue wisps over white stone, echoing the original sky corridor.
+        for (let i = 0; i < 45; i++) {
+          const x = r() * size, y = r() * size, rad = 12 + r() * 40;
+          const cg = g.createRadialGradient(x, y, 0, x, y, rad);
+          cg.addColorStop(0, r() > .4 ? 'rgba(120,190,230,0.18)' : 'rgba(255,255,255,0.28)');
+          cg.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = cg; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+        }
+        g.strokeStyle = 'rgba(60,100,135,0.12)'; g.lineWidth = 1.5;
+        for (let i = 0; i < 10; i++) {
           g.beginPath(); g.moveTo(0, r() * size); g.bezierCurveTo(size * .3, r() * size, size * .7, r() * size, size, r() * size); g.stroke();
         }
       }
@@ -149,6 +157,68 @@ export function elementMaterial(key, opts = {}) {
   });
   cache.set(cacheKey, mat);
   return mat;
+}
+
+/** Loads an optimized texture derived from the original Momentum Unity project. */
+function legacyTexture(file, repeat = 1) {
+  const t = new THREE.TextureLoader().load(`/textures/${file}?v=4`);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repeat, repeat);
+  t.anisotropy = 4;
+  return t;
+}
+
+function cachedMat(key, factory) {
+  if (!cache.has(key)) cache.set(key, factory());
+  return cache.get(key);
+}
+
+/** Blue triangular stone from the original Ground.mat floor texture. */
+export function cloudStoneMaterial() {
+  return cachedMat('__cloudstone', () => new THREE.MeshStandardMaterial({
+    map: legacyTexture('classic-floor.webp'), color: 0x2797c1, roughness: 0.68, metalness: 0.06,
+  }));
+}
+
+/** Drifting white cloud layer over the blue stone, from the original cubemap sky. */
+export function classicCloudMaterial() {
+  return cachedMat('__classicclouds', () => new THREE.MeshBasicMaterial({
+    map: legacyTexture('classic-clouds.webp'), transparent: true, opacity: 0.85,
+    depthWrite: false, side: THREE.DoubleSide, fog: false,
+  }));
+}
+
+/** Light blue stone blocks from the original corridor side walls. */
+export function classicWallMaterial() {
+  return cachedMat('__classicwall', () => new THREE.MeshStandardMaterial({
+    map: legacyTexture('classic-floor.webp'), color: 0x9dc3d8, roughness: 0.78, metalness: 0.03,
+  }));
+}
+
+/** Crumpled charcoal paper from the original Momentum pillar material. */
+export function classicPillarMaterial() {
+  return cachedMat('__classicpillar', () => new THREE.MeshStandardMaterial({
+    map: legacyTexture('classic-pillar.webp'), color: 0xb9b3b0, roughness: 0.86, metalness: 0.02,
+  }));
+}
+
+/** Scratched blue texture from the original Momentum arches. */
+export function classicBlueMaterial() {
+  return cachedMat('__classicblue', () => new THREE.MeshStandardMaterial({
+    map: legacyTexture('classic-blue.webp'), color: 0x8be8ff, roughness: 0.35, metalness: 0.08,
+    emissive: 0x0b4f7a, emissiveIntensity: 0.25,
+  }));
+}
+
+/** Deep blue sky and puffy clouds extracted from the original game's cubemap. */
+export function cloudSkyDome() {
+  const mesh = new THREE.Mesh(
+    new THREE.SphereGeometry(320, 28, 18),
+    new THREE.MeshBasicMaterial({ map: legacyTexture('classic-sky.webp'), side: THREE.BackSide, depthWrite: false, fog: false })
+  );
+  mesh.renderOrder = -1000;
+  return mesh;
 }
 
 export function skyDome(topHex, bottomHex, horizonHex) {

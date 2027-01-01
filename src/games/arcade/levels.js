@@ -3,7 +3,7 @@ import { RNG } from '../../core/rng.js';
 export const TILE = 2.4;
 
 export const BIOMES = [
-  { id: 'causeway', name: 'SUNLIT CAUSEWAY', sky: ['#1c3d68', '#f4c88a', '#e9a367'], fog: 0xe9c79a, ground: 'marble', wall: 'terracotta', elements: ['stone', 'marble', 'terracotta'], hazards: [] },
+  { id: 'causeway', name: 'SKY CAUSEWAY', sky: ['#08356e', '#7fd0f0', '#bfe9f8'], fog: 0xa9dcf2, ground: 'marble', wall: 'slate', elements: ['marble', 'stone', 'cobalt'], hazards: [] },
   { id: 'glacier', name: 'GLACIER RUN', sky: ['#0e2848', '#a9dcf2', '#dff4ff'], fog: 0xcbe9f6, ground: 'snow', wall: 'ice', elements: ['snow', 'ice', 'water'], hazards: ['ice', 'water'] },
   { id: 'foundry', name: 'EMBER FOUNDRY', sky: ['#1b0b12', '#8f321e', '#f0843c'], fog: 0x6b291d, ground: 'slate', wall: 'metal', elements: ['fire', 'lava', 'metal'], hazards: ['fire', 'lava'] },
   { id: 'ashfall', name: 'ASHFALL RIDGE', sky: ['#161922', '#575e68', '#9aa2a8'], fog: 0x6c727a, ground: 'slate', wall: 'obsidian', elements: ['steam', 'obsidian', 'fire'], hazards: ['fire', 'steam'] },

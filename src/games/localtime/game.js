@@ -330,51 +330,69 @@ export class LocalTimeGame {
 
   drawHUD(g, w, h) {
     if (this.state === 'idle') return;
-    HUD.panel(g, 24, 20, 620, 146);
-    HUD.text(g, 'MOMENTUM  ·  LOCAL TIME', 42, 48, 16, '#8fd4ff', 'left', true);
-    HUD.text(g, `${String(this.spec.id).padStart(2, '0')}  ${this.spec.name}`, 42, 80, 24, '#fff4e0', 'left', true);
-    g.font = '500 13px "Segoe UI", system-ui, sans-serif';
+    // Survey plaque: magenta arch trim distinguishes Local Time from Arcade.
+    HUD.slab(g, 22, 18, 590, 142, 0.86, '#D10FB4');
+    g.fillStyle = '#162432';
+    for (let i = 0; i < 6; i++) g.fillRect(42 + i * 24, 10, 12, 12 - (i % 2) * 4);
+    HUD.uiText(g, 'MOMENTUM  ·  LOCAL TIME', 40, 42, 12, '#D93489', 'left', true);
+    HUD.display(g, `${String(this.spec.id).padStart(2, '0')}  ${this.spec.name}`, 40, 76, 26);
+    g.font = '400 12px "Open Sans Momentum", "Open Sans", "Segoe UI", sans-serif';
     const words = this.spec.objective.split(' ');
-    let line = '', y = 106;
-    for (const w of words) {
-      const test = line ? line + ' ' + w : w;
-      if (g.measureText(test).width > 575 && line) { HUD.text(g, line, 42, y, 13, '#c8c2b6'); line = w; y += 18; }
+    let line = '', y = 102;
+    for (const word of words) {
+      const test = line ? line + ' ' + word : word;
+      if (g.measureText(test).width > 550 && line) { HUD.uiText(g, line, 40, y, 12, '#c8dce8'); line = word; y += 17; }
       else line = test;
     }
-    if (line) HUD.text(g, line, 42, y, 13, '#c8c2b6');
-    HUD.text(g, `GROUND: ${this.anchorsLive.filter(Boolean).length}/${this.anchorsLive.length} anchors`, 42, 152, 14, this.anchorsLive.every(Boolean) ? '#35f5b0' : '#e3382f', 'left', true);
+    if (line) HUD.uiText(g, line, 40, y, 12, '#c8dce8');
+    const anchors = this.anchorsLive.filter(Boolean).length;
+    HUD.uiText(g, `GROUND  ${anchors}/${this.anchorsLive.length} ANCHORS`, 40, 150, 12, anchors === this.anchorsLive.length ? '#79F5F2' : '#ff6f9c', 'left', true);
 
-    HUD.panel(g, w - 310, 20, 286, 94);
-    HUD.text(g, `BITS ${this.bits}  ·  ACTIONS ${this.actions}`, w - 290, 52, 18, '#ffe6a8', 'left', true);
-    HUD.text(g, `MODE  ${this.invert ? 'SHADOW TIME' : 'LIGHT TIME'}${this.globalFreeze ? ' · FROZEN' : ''}`, w - 290, 82, 15, '#8fd4ff');
+    // Right: field ledger with a radial light/time dial.
+    HUD.slab(g, w - 306, 18, 284, 108, 0.86, '#D10FB4');
+    const dialX = w - 262, dialY = 66;
+    g.save();
+    g.beginPath(); g.arc(dialX, dialY, 24, 0, Math.PI * 2);
+    g.strokeStyle = 'rgba(121,245,242,0.25)'; g.lineWidth = 4; g.stroke();
+    g.beginPath();
+    g.arc(dialX, dialY, 24, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (this.invert ? 0.28 : 0.78));
+    g.strokeStyle = this.invert ? '#D10FB4' : '#F5C77A'; g.lineWidth = 4; g.stroke();
+    g.beginPath(); g.arc(dialX, dialY, 7, 0, Math.PI * 2);
+    g.fillStyle = this.globalFreeze ? '#79F5F2' : '#F5C77A'; g.fill();
+    g.restore();
+    HUD.uiText(g, 'TIME FIELD', w - 222, 42, 11, '#D93489', 'left', true);
+    HUD.display(g, `${this.bits}`, w - 222, 78, 28);
+    HUD.uiText(g, `BITS  ·  ${this.actions} ACTIONS`, w - 222, 102, 11, '#b8d8e8');
+    HUD.uiText(g, `${this.invert ? 'SHADOW TIME' : 'LIGHT TIME'}${this.globalFreeze ? '  ·  FROZEN' : ''}`, w - 40, 120, 10, '#79F5F2', 'right', true);
 
-    // Instrument dock
+    // Instrument dock: six physical field tags, active one stamped magenta.
     const dw = 110, gap = 8, start = (w - (INSTRUMENTS.length * dw + (INSTRUMENTS.length - 1) * gap)) / 2;
     INSTRUMENTS.forEach((it, i) => {
       const x = start + i * (dw + gap);
       const active = this.instrument === it.id;
-      HUD.panel(g, x, h - 126, dw, 84, active ? 0.85 : 0.55);
-      HUD.text(g, `${it.key}  ${it.name}`, x + 10, h - 98, 15, active ? '#ffe6a8' : '#c8c2b6', 'left', true);
-      HUD.text(g, it.sub, x + 10, h - 74, 12, '#8a94a8');
-      HUD.text(g, it.desc.slice(0, 17), x + 10, h - 54, 10, '#6f7c94');
+      HUD.slab(g, x, h - 126, dw, 84, active ? 0.92 : 0.62, active ? '#D10FB4' : '#1BCEE9');
+      if (active) { g.fillStyle = '#F5C77A'; g.beginPath(); g.arc(x + dw - 12, h - 112, 4, 0, Math.PI * 2); g.fill(); }
+      HUD.uiText(g, `${it.key}  ${it.name}`, x + 10, h - 98, 13, active ? '#79F5F2' : '#c8dce8', 'left', true);
+      HUD.uiText(g, it.sub, x + 10, h - 76, 11, '#b8d8e8');
+      HUD.uiText(g, it.desc.slice(0, 17), x + 10, h - 56, 10, '#8fa8b8');
     });
 
     if (this.scanOn) {
-      HUD.panel(g, 24, h - 260, 340, 140, 0.78);
-      HUD.text(g, 'PER-SLOT RESIDUALS  (Fig 1)', 40, h - 236, 14, '#8fd4ff', 'left', true);
+      HUD.slab(g, 22, h - 260, 340, 140, 0.82, '#D10FB4');
+      HUD.uiText(g, 'PER-SLOT RESIDUALS  (Fig 1)', 38, h - 236, 12, '#D93489', 'left', true);
       this.slots.slice(0, 4).forEach((s, i) => {
         const y = h - 208 + i * 30;
-        HUD.text(g, `${s.label}`, 40, y, 12, '#fff4e0');
-        HUD.bar(g, 120, y - 11, 90, 10, s.bars.time, '#e3382f');
-        HUD.bar(g, 220, y - 11, 90, 10, s.bars.spectrum, '#ff9a30');
-        if (s.codes[0]) HUD.text(g, s.codes[0], 40, y + 12, 10, '#ff8b8b');
+        HUD.uiText(g, `${s.label}`, 38, y, 12, '#eaf7ff');
+        HUD.bar(g, 120, y - 11, 90, 10, s.bars.time, '#D93489');
+        HUD.bar(g, 220, y - 11, 90, 10, s.bars.spectrum, '#F5C77A');
+        if (s.codes[0]) HUD.uiText(g, s.codes[0], 38, y + 12, 10, '#ff8b8b');
       });
     }
     if (this.toastTimer > 0 && this.toast) {
-      HUD.panel(g, w / 2 - 380, 184, 760, 44, 0.75);
-      HUD.text(g, this.toast.slice(0, 96), w / 2, 212, 16, '#ffe6a8', 'center', true);
+      HUD.brush(g, w / 2 - 380, 180, 760, 48, 0.90);
+      HUD.display(g, this.toast.slice(0, 96), w / 2, 213, 21, '#0e6390', 'center');
     }
-    HUD.panel(g, 24, h - 36, 940, 24, 0.45);
-    HUD.text(g, 'LMB / TRIGGER shine  ·  1-6 instruments  ·  SPACE global freeze  ·  R restart  ·  ESC hub', 38, h - 19, 12, '#b8c4d8');
+    HUD.slab(g, 22, h - 38, 940, 28, 0.55, '#D10FB4');
+    HUD.uiText(g, 'LMB / TRIGGER shine  ·  1-6 instruments  ·  SPACE global freeze  ·  R restart  ·  ESC hub', 36, h - 19, 11, '#c8dce8');
   }
 }

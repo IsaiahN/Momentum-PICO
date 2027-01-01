@@ -8,6 +8,7 @@ import { getLevelSpec } from './levels.js';
 import { generateBlitz, blitzScore, rankFor } from './blitz.js';
 import { ballById, syncUnlocks } from './balls.js';
 import { CourseWorld } from './world.js';
+import { createBallVisuals } from '../../core/ball-contrast.js';
 
 /** Momentum: Arcade — the ported & expanded Momentum game (campaign 1-300 + Blitz). */
 export class ArcadeGame {
@@ -77,18 +78,10 @@ export class ArcadeGame {
       meta: { kind: 'ball' },
     });
 
-    // Ball visual: glossy core + accent stripe so spin is readable.
-    this.ballMesh = new THREE.Group();
-    const core = new THREE.Mesh(
-      new THREE.SphereGeometry(this.ballRadius, 24, 16),
-      new THREE.MeshStandardMaterial({ color: ballDef.color, metalness: 0.35, roughness: 0.18, emissive: ballDef.color, emissiveIntensity: 0.06 })
-    );
-    const band = new THREE.Mesh(
-      new THREE.TorusGeometry(this.ballRadius * 0.96, this.ballRadius * 0.08, 8, 24),
-      new THREE.MeshStandardMaterial({ color: ballDef.accent, metalness: 0.65, roughness: 0.22 })
-    );
-    this.ballMesh.add(core, band);
-    this.scene.add(this.ballMesh);
+    // Contrast-aware marble: faceted core, band, adaptive rim/halo and contact shadow.
+    this.ballVisuals = createBallVisuals(ballDef, this.ballRadius);
+    this.ballMesh = this.ballVisuals.group;
+    this.scene.add(this.ballMesh, this.ballVisuals.shadow);
 
     this.time = 0;
     this.deaths = 0;
@@ -107,6 +100,7 @@ export class ArcadeGame {
     if (this.world) { this.world.dispose(); this.world = null; }
     if (this.ball) { this.physics?.remove(this.ball); this.ball = null; }
     if (this.ballMesh) { this.scene.remove(this.ballMesh); this.ballMesh = null; }
+    if (this.ballVisuals) { this.scene.remove(this.ballVisuals.shadow); this.ballVisuals = null; }
     this.state = 'idle';
   }
 
@@ -259,6 +253,8 @@ export class ArcadeGame {
     const newRot = this.physics.getRotation(this.ball);
     this.ballMesh.position.set(newPos.x, newPos.y, newPos.z);
     this.ballMesh.quaternion.set(newRot.x, newRot.y, newRot.z, newRot.w);
+    const underTile = this.world.tileAt(newPos.x, -newPos.z);
+    this.ballVisuals.update(newPos, underTile?.element || this.world.biome.ground);
     this.world.update(sdt);
 
     // Trail
@@ -332,31 +328,47 @@ export class ArcadeGame {
 
   drawHUD(g, w, h) {
     if (this.state === 'idle') return;
-    HUD.panel(g, 24, 20, 430, 112);
-    HUD.text(g, 'MOMENTUM  ·  ARCADE', 42, 48, 16, '#f5a65b', 'left', true);
-    HUD.text(g, `${this.spec.name}`, 42, 78, 24, '#fff4e0', 'left', true);
-    HUD.text(g, `${this.mode === 'blitz' ? `STAGE ${this.spec.stage} · ${this.spec.modifier.name}` : `LEVEL ${this.level} / 300`}  ·  PAR ${this.spec.parTime}s`, 42, 108, 15, '#c8c2b6');
+    // Left: pillar-crowned charcoal plaque with the level name in condensed aqua.
+    HUD.panel(g, 22, 18, 420, 106, 0.86);
+    g.fillStyle = '#162432';
+    for (let i = 0; i < 6; i++) g.fillRect(42 + i * 24, 10, 12, 12 - (i % 2) * 4);
+    HUD.uiText(g, 'MOMENTUM  ·  ARCADE', 40, 42, 12, '#79F5F2', 'left', true);
+    HUD.display(g, this.spec.name, 40, 76, 28);
+    HUD.uiText(g, `${this.mode === 'blitz' ? `STAGE ${this.spec.stage} · ${this.spec.modifier.name}` : `LEVEL ${this.level} / 300`}  ·  PAR ${this.spec.parTime}s`, 40, 104, 12, '#b8d8e8');
 
-    HUD.panel(g, w - 310, 20, 286, 112);
-    HUD.text(g, `TIME  ${this.time.toFixed(1)}s`, w - 290, 52, 22, '#ffffff', 'left', true);
-    HUD.text(g, `HUNT  ${this.huntFound.length} / ${this.world?.marbles.length ?? 5}`, w - 290, 82, 17, '#ffd24a', 'left', true);
-    HUD.text(g, `RESPAWN ${this.deaths}  ·  ${this.ballDef.name}`, w - 290, 110, 13, '#c8c2b6');
+    // Right: arcade scoreboard with glowing hunt marbles.
+    HUD.panel(g, w - 302, 18, 280, 106, 0.86);
+    HUD.uiText(g, 'TIME', w - 282, 42, 12, '#D93489', 'left', true);
+    HUD.display(g, `${this.time.toFixed(1)}s`, w - 40, 74, 32, null, 'right');
+    const total = this.world?.marbles.length ?? 5;
+    for (let i = 0; i < total; i++) {
+      const px = w - 282 + i * 20;
+      g.beginPath(); g.arc(px, 96, 6, 0, Math.PI * 2);
+      if (i < this.huntFound.length) {
+        g.fillStyle = '#F5C77A'; g.shadowColor = '#F5C77A'; g.shadowBlur = 8; g.fill(); g.shadowBlur = 0;
+      } else {
+        g.strokeStyle = 'rgba(121,245,242,0.45)'; g.lineWidth = 1.5; g.stroke();
+      }
+    }
+    HUD.uiText(g, `RESPAWN ${this.deaths}  ·  ${this.ballDef.name}`, w - 40, 102, 11, '#b8d8e8', 'right');
+
+    // Original dry-brush white banner for the level callout.
+    if (this.toastTimer > 0 && this.toast) {
+      HUD.brush(g, w / 2 - 270, 138, 540, 54, 0.92);
+      HUD.display(g, this.toast, w / 2, 175, 23, '#0e6390', 'center');
+    }
 
     if (this.burnTimer > 0.05) {
-      HUD.panel(g, w / 2 - 150, h - 110, 300, 44);
-      HUD.text(g, 'HEAT', w / 2 - 130, h - 82, 16, '#ff8030', 'left', true);
-      HUD.bar(g, w / 2 - 70, h - 96, 200, 14, this.burnTimer / 2.4, '#ff5a24');
+      HUD.panel(g, w / 2 - 150, h - 108, 300, 44, 0.78);
+      HUD.uiText(g, 'HEAT', w / 2 - 132, h - 80, 13, '#ff8030', 'left', true);
+      HUD.bar(g, w / 2 - 72, h - 94, 200, 14, this.burnTimer / 2.4, '#ff5a24');
     }
     if (this.dashCharge > 0.02) {
-      HUD.panel(g, w / 2 - 150, h - 164, 300, 44);
-      HUD.text(g, 'SPIN DASH', w / 2 - 130, h - 136, 16, '#35f5b0', 'left', true);
-      HUD.bar(g, w / 2 - 20, h - 150, 150, 14, this.dashCharge, '#35f5b0');
+      HUD.panel(g, w / 2 - 150, h - 160, 300, 44, 0.78);
+      HUD.uiText(g, 'SPIN DASH', w / 2 - 132, h - 132, 13, '#79F5F2', 'left', true);
+      HUD.bar(g, w / 2 - 20, h - 146, 150, 14, this.dashCharge, '#1BCEE9');
     }
-    if (this.toastTimer > 0 && this.toast) {
-      HUD.panel(g, w / 2 - 280, 148, 560, 46, 0.72);
-      HUD.text(g, this.toast, w / 2, 178, 18, '#ffe6a8', 'center', true);
-    }
-    HUD.panel(g, 24, h - 84, 760, 60, 0.55);
-    HUD.text(g, 'WASD / STICK roll  ·  SPACE / TRIGGER jump  ·  SHIFT / GRIP spin dash  ·  Z rewind  ·  R restart  ·  ESC menu', 42, h - 48, 14, '#d8d2c6');
+    HUD.slab(g, 22, h - 50, 760, 32, 0.55);
+    HUD.uiText(g, 'WASD / STICK roll  ·  SPACE / TRIGGER jump  ·  SHIFT / GRIP spin dash  ·  Z rewind  ·  R restart  ·  ESC menu', 36, h - 29, 12, '#d6eaf5');
   }
 }

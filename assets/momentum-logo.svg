@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Momentum: Arcadia Dash">
+  <defs>
+    <linearGradient id="word" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#39d2ee"/>
+      <stop offset="48%" stop-color="#178bc9"/>
+      <stop offset="100%" stop-color="#0b4f8c"/>
+    </linearGradient>
+    <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6ce8f5"/>
+      <stop offset="50%" stop-color="#27b7d8"/>
+      <stop offset="100%" stop-color="#126a92"/>
+    </linearGradient>
+    <linearGradient id="crimson" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff4d84"/>
+      <stop offset="100%" stop-color="#d4205b"/>
+    </linearGradient>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <!-- Speed arcs from the original blue sky corridor -->
+  <path d="M40 96 Q600 20 1160 96" fill="none" stroke="#39d2ee" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+  <path d="M110 130 Q600 62 1090 130" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- White paint-stroke banner, modernized from the Quest cover -->
+  <path d="M95 128 Q600 88 1105 128 Q1130 175 1100 232 Q600 262 100 232 Q70 178 95 128 Z" fill="#ffffff" filter="url(#rough)" opacity="0.97"/>
+
+  <!-- Condensed blue wordmark -->
+  <text x="600" y="222" text-anchor="middle" font-family="Arial Narrow, Impact, Haettenschweiler, sans-serif"
+        font-size="116" font-weight="900" letter-spacing="6" fill="url(#word)" stroke="#0a3d6e" stroke-width="1.5">MOMENTUM</text>
+  <text x="600" y="222" text-anchor="middle" font-family="Arial Narrow, Impact, Haettenschweiler, sans-serif"
+        font-size="116" font-weight="900" letter-spacing="6" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.5">MOMENTUM</text>
+
+  <!-- New subtitle -->
+  <text x="600" y="296" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
+        font-size="38" font-weight="800" letter-spacing="10" fill="url(#crimson)">ARCADIA DASH</text>
+  <text x="600" y="336" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
+        font-size="17" font-weight="700" letter-spacing="5" fill="#bfe9f8">300 LEVELS   ·   BLITZ   ·   LOCAL TIME</text>
+
+  <!-- Classic faceted cyan marble with dark band -->
+  <g transform="translate(600,360)">
+    <circle r="48" fill="url(#ball)" stroke="#9ff2ff" stroke-width="2"/>
+    <path d="M-46 -8 Q0 -26 46 -8 L46 8 Q0 26 -46 8 Z" fill="#123b56" opacity="0.78"/>
+    <path d="M-44 -22 L-18 -38 L4 -42 L26 -32 L44 -16 M-46 20 L-20 36 L6 42 L30 32 L44 16 M-20 -38 L-18 -12 L-14 14 L-20 36 M26 -32 L14 -10 L18 12 L30 32"
+          fill="none" stroke="#a9f4ff" stroke-width="1.2" opacity="0.45"/>
+    <ellipse cx="-16" cy="-20" rx="14" ry="8" fill="#ffffff" opacity="0.35" transform="rotate(-25 -16 -20)"/>
+  </g>
+</svg>

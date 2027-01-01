@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { TILE, BIOMES } from './levels.js';
-import { elementMaterial, skyDome } from '../../core/textures.js';
+import { elementMaterial, skyDome, cloudSkyDome, cloudStoneMaterial, classicCloudMaterial, classicWallMaterial, classicPillarMaterial, classicBlueMaterial } from '../../core/textures.js';
 import { ELEMENTS } from '../../core/elements.js';
 import { Particles } from '../../core/particles.js';
 
@@ -27,6 +27,7 @@ export class CourseWorld {
 
     this._buildEnvironment();
     this._buildTiles();
+    if (this.spec.biome === 'causeway') this._buildCloudLayer();
     this._buildWalls();
     this._buildPillars();
     this._buildSweepers();
@@ -44,9 +45,9 @@ export class CourseWorld {
 
   _buildEnvironment() {
     const b = this.biome;
-    this.sky = skyDome(b.sky[0], b.sky[2], b.sky[1]);
+    this.sky = this.spec.biome === 'causeway' ? cloudSkyDome() : skyDome(b.sky[0], b.sky[2], b.sky[1]);
     this.root.add(this.sky);
-    this.scene.fog = new THREE.FogExp2(b.fog, 0.0042);
+    this.scene.fog = new THREE.FogExp2(this.spec.biome === 'causeway' ? 0x3d7fb2 : b.fog, 0.0042);
     this.scene.background = new THREE.Color(b.fog);
 
     const hemi = new THREE.HemisphereLight(b.sky[1], 0x1b2230, 1.25);
@@ -81,7 +82,8 @@ export class CourseWorld {
     }
     const box = new THREE.BoxGeometry(TILE * 0.98, 0.5, TILE * 0.98);
     for (const [element, list] of groups) {
-      const mat = elementMaterial(element);
+      const mat = this.spec.biome === 'causeway' && element === 'marble'
+        ? cloudStoneMaterial() : elementMaterial(element);
       const inst = new THREE.InstancedMesh(box, mat, list.length);
       const dummy = new THREE.Object3D();
       list.forEach((t, i) => {
@@ -123,10 +125,24 @@ export class CourseWorld {
     }
   }
 
+  /** One continuous drifting cloud sheet across the classic causeway, like the original game. */
+  _buildCloudLayer() {
+    const len = this.spec.length * TILE;
+    const w = (this.spec.width + 0.6) * TILE;
+    const mat = classicCloudMaterial();
+    mat.map.repeat.set(Math.max(1, w / 16), Math.max(2, len / 18));
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, len), mat);
+    plane.rotation.x = -Math.PI / 2;
+    plane.position.set(0, 0.025, -len * 0.5 + TILE * 0.5);
+    plane.renderOrder = 2;
+    this.root.add(plane);
+    this.cloudLayer = mat.map;
+  }
+
   _buildWalls() {
     const { halfW, length, biome } = this.spec;
     const b = this.biome;
-    const wallMat = elementMaterial(b.wall);
+    const wallMat = biome === 'causeway' ? classicWallMaterial() : elementMaterial(b.wall);
     for (const side of [-1, 1]) {
       // Keep side walls strictly outside the outermost track tile (important on width-3 courses).
       const x = side * (halfW + 0.68) * TILE;
@@ -152,7 +168,10 @@ export class CourseWorld {
   }
 
   _buildPillars() {
-    const mat = elementMaterial('crimson');
+    // Original Momentum pillars were dark charcoal slabs with bright blue arches.
+    const isClassic = this.spec.biome === 'causeway';
+    const mat = isClassic ? classicPillarMaterial() : elementMaterial('crimson');
+    const capMat = elementMaterial(isClassic ? 'cobalt' : 'metal');
     const baseGeo = new THREE.BoxGeometry(0.9, 1, 0.9);
     for (const p of this.spec.pillars) {
       const mesh = new THREE.Mesh(baseGeo, mat);
@@ -160,10 +179,27 @@ export class CourseWorld {
       const bx = p.x * TILE, bz = -p.z * TILE;
       mesh.position.set(bx, p.height * 0.5, bz);
       this.root.add(mesh);
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.18, 8), elementMaterial('metal'));
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.18, 8), capMat);
       cap.position.set(bx, p.height + 0.08, bz);
       this.root.add(cap);
       this.pillars.push({ spec: p, mesh, cap, x: bx, z: bz, half: 0.45 });
+    }
+    if (isClassic) {
+      const beamGeo = new THREE.BoxGeometry((this.spec.width + 1.6) * TILE, 0.42, 0.5);
+      const legGeo = new THREE.BoxGeometry(0.5, 3.4, 0.5);
+      const beamMat = classicBlueMaterial();
+      const wallX = (this.spec.halfW + 0.68) * TILE;
+      for (let z = 8; z < this.spec.length - 4; z += 8) {
+        const pz = -z * TILE;
+        const beam = new THREE.Mesh(beamGeo, beamMat);
+        beam.position.set(0, 3.35, pz);
+        this.root.add(beam);
+        for (const s of [-1, 1]) {
+          const leg = new THREE.Mesh(legGeo, beamMat);
+          leg.position.set(s * wallX, 1.7, pz);
+          this.root.add(leg);
+        }
+      }
     }
   }
 
@@ -215,6 +251,7 @@ export class CourseWorld {
 
   update(dt) {
     this.time += dt;
+    if (this.cloudLayer) this.cloudLayer.offset.y -= dt * 0.035;
     for (const p of this.pillars) {
       const s = p.spec;
       if (s.kind === 'moving') {
