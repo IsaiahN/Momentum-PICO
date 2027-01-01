@@ -389,8 +389,11 @@ export class LocalTimeGame {
       });
     }
     if (this.toastTimer > 0 && this.toast) {
-      HUD.brush(g, w / 2 - 380, 180, 760, 48, 0.90);
-      HUD.display(g, this.toast.slice(0, 96), w / 2, 213, 21, '#0e6390', 'center');
+      // The full objective already sits in the top plaque. The brush banner
+      // only carries the short survey name or a short event message.
+      const label = this.toast.length > 40 ? this.spec.name : this.toast;
+      HUD.brush(g, w / 2 - 300, 174, 600, 50, 0.90);
+      HUD.display(g, label, w / 2, 209, 22, '#0e6390', 'center');
     }
     HUD.slab(g, 22, h - 38, 940, 28, 0.55, '#D10FB4');
     HUD.uiText(g, 'LMB / TRIGGER shine  ·  1-6 instruments  ·  SPACE global freeze  ·  R restart  ·  ESC hub', 36, h - 19, 11, '#c8dce8');
