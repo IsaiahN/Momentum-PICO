@@ -2,7 +2,7 @@
 
 It's the fast-paced puzzle game that tests your timing and your skill! Spin and bounce through challenging levels while evading perilous pillars. Can you master your momentum?
 
-That's the copy from the original Momentum page on Meta Quest. I built that game in 2020 with Orbanox Games for Oculus Go. It had 8 levels, a rolling ball, wall bounces, and pillars you had to read before you committed. This build brings it to PICO OS 6 and gives it room to grow.
+That's the copy from the original Momentum page on Meta Quest. I built that game in 2020 with Orbanox Games for Oculus Go. It was never on PICO before. It had 8 levels, a rolling ball, wall bounces, and pillars you had to read before you committed. This is a new build for PICO OS 6, and it gives the game room to grow.
 
 There are two games here. Both run on Three.js and Box3D by Erin Catto, with a custom solver for local time, bonds, and elemental reactions. Everything is bundled in one offline APK. The 9 music tracks are public domain under CC0 from nullrights.com, with a genre filter in the hub, so there's no copyrighted music in the build or the demo.
 
