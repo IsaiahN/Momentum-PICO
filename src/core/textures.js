@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { ELEMENTS } from './elements.js';
+import { assetUrl } from './assets.js';
 
 /** Procedural canvas textures: zero external image dependencies, offline-safe on PICO. */
 function rng(seed) {
@@ -161,7 +162,7 @@ export function elementMaterial(key, opts = {}) {
 
 /** Loads an optimized texture derived from the original Momentum Unity project. */
 function legacyTexture(file, repeat = 1) {
-  const t = new THREE.TextureLoader().load(`/textures/${file}?v=4`);
+  const t = new THREE.TextureLoader().load(assetUrl(`/textures/${file}?v=4`));
   t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(repeat, repeat);

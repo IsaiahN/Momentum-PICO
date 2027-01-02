@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { assetUrl } from './assets.js';
 
 /**
  * One 2D canvas drives both the desktop DOM overlay and an in-world VR HUD plane.
@@ -26,9 +27,9 @@ function loadImage(url) {
 }
 
 const img = {
-  stone: loadImage('/textures/classic-pillar.webp?v=4'),
-  blue: loadImage('/textures/classic-blue.webp?v=4'),
-  brush: loadImage('/textures/cloud-brush.webp?v=4'),
+  stone: loadImage(assetUrl('/textures/classic-pillar.webp?v=4')),
+  blue: loadImage(assetUrl('/textures/classic-blue.webp?v=4')),
+  brush: loadImage(assetUrl('/textures/cloud-brush.webp?v=4')),
 };
 
 // Bundle the original game's Open Sans files so WebXR works offline.
@@ -38,7 +39,7 @@ for (const [family, file, weight] of [
   ['Open Sans Momentum', '/fonts/OpenSans-ExtraBold.ttf', '800'],
 ]) {
   try {
-    const face = new FontFace(family, `url(${file})`, { weight });
+    const face = new FontFace(family, `url(${assetUrl(file)})`, { weight });
     face.load().then(f => document.fonts.add(f)).catch(() => {});
   } catch { /* system fallback */ }
 }

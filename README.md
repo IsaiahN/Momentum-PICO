@@ -62,6 +62,10 @@ Voxel structures are meshed into Box3D compound rigid bodies. Lit clusters run o
 
 There are 6 instruments. Press 1 for Lumen, 2 to Import or grab a cluster, 3 to Bond two clusters, 4 to Pulse, 5 to Scan the per-slot residuals, and 6 to Phase, which inverts time into the shadow. Space freezes the whole room. BITS and ACTIONS are kept separate, as two different budgets. There are 12 crafted surveys and a Procedural Ruin sandbox with seeded destructible towers.
 
+## Play in the browser
+
+There's a playable web build at https://isaiahn.github.io/Momentum-PICO/ . It runs from the `gh-pages` branch and syncs from `main` on every push through `.github/workflows/pages.yml`.
+
 ## Run it locally
 
 npm install
