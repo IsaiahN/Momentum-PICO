@@ -2,6 +2,12 @@
 
 Devpost wants a public YouTube video under 3 minutes showing the app really running on PICO or the official emulator. No AI generated footage. You also need at least one public post on X, LinkedIn, Instagram, TikTok, or YouTube.
 
+Current demo video (unlisted, 2:23, AUTO DEMO tour of the web build): https://www.youtube.com/watch?v=Er81XDSuhQM
+
+Playable browser build: https://isaiahn.github.io/Momentum-PICO/
+
+BIOS VT-x is now enabled and Microsoft-Hyper-V is installed through demo/enable-vtx.ps1. After one Windows restart, the official PICO emulator can boot and you can replace the web build footage with emulator footage using the steps below.
+
 ## Record on the official PICO emulator
 
 PICO Emulator 6.3.1 is installed. On Windows, enable Hyper-V in an elevated PowerShell session and reboot first. There is no way to load the Windows hypervisor without a restart.
